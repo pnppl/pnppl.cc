@@ -159,7 +159,7 @@ func (h *Hashtags) tagPages(ctx context.Context, hashtag string) []Page {
 }
 
 func (h *Hashtags) relatedPages(p Page) template.HTML {
-	if p.Name() == Config.Index {
+	if IsIgnoredPath(p.Name()) {
 		return ""
 	}
 

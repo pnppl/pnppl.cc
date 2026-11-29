@@ -17,7 +17,7 @@ import (
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	east "github.com/emad-elsaid/xlog/markdown/extension/ast"
 	"github.com/pnppl/wikilink"
-//	"git.sr.ht/~timetoplatypus/recfile"
+	"git.sr.ht/~timetoplatypus/recfile"
 )
 
 //go:embed templates
@@ -28,6 +28,7 @@ type NormalizedPage struct {
 	normalizedName string
 	aliases        []string
 	nodefault      bool
+//	backlinks      []Page
 }
 
 type fileInfoByNameLength []*NormalizedPage
@@ -40,12 +41,15 @@ func (a fileInfoByNameLength) Less(i, j int) bool {
 
 var autolinkPages []*NormalizedPage
 var autolinkPage_lck sync.Mutex
+var rec recfile.Database
 
 func UpdatePagesList(Page) (err error) {
 	autolinkPage_lck.Lock()
 	defer autolinkPage_lck.Unlock()
 
-	rec := LoadRecfile("aliases")
+	if len(rec.RecordSets) == 0 {
+		rec = LoadRecfile("aliases")
+	}
 
 	ps := MapPage(context.Background(), func(p Page) *NormalizedPage {
 		if IsIgnoredPath(p.Name()) {
@@ -79,9 +83,37 @@ func UpdatePagesList(Page) (err error) {
 			normalizedName: strings.ToLower(firstLine),
 			aliases:        aliases,
 			nodefault:      nodefault,
+//			backlinks:      nil,
 		}
 	})
+
 	sort.Sort(fileInfoByNameLength(ps))
+	/*
+	pages := MapPage(context.Background(), func(a Page) *NormalizedPage {
+		_, tree := a.AST()
+		var backlinks []Page
+		var curr *NormalizedPage
+		for _, v := range ps {
+			normal, _ := NormalizeName(a.Name())
+			normal = strings.ToLower(normal)
+			if normal == v.normalizedName || !containLinkTo(tree, v.page) || IsIgnoredPath(a.Name()) {
+				continue
+			}
+			backlinks = append(backlinks, a)
+			curr = v
+		}
+
+		return &NormalizedPage{
+			page:           curr.page,
+			normalizedName: curr.normalizedName,
+			aliases:        curr.aliases,
+			nodefault:      curr.nodefault,
+			backlinks:      backlinks,
+		}
+	})
+
+	autolinkPages = pages
+	*/
 	autolinkPages = ps
 	return
 }
@@ -100,10 +132,6 @@ func countTodos(p Page) (total int, done int) {
 }
 
 func backlinksSection(p Page) template.HTML {
-//	if p.Name() == Config.Index {
-//		return ""
-//	}
-
 	if IsIgnoredPath(p.Name()) {
 			return ""
 	}
