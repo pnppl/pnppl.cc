@@ -39,6 +39,7 @@ var helpers = template.FuncMap{
 	"trim":           trim,
     "accesskey":      accesskey,
     "resetaccess":    resetaccess,
+    "bumplevel":      bumplevel,
 //    "UTCoffset":      UTCoffset,
 	"datetime":       datetime,
 	"dateInName":     dateInName,
@@ -252,21 +253,35 @@ func trim(i string) string {
 }
 
 // global var helpers so we can count headings, pure derangement, doesn't work well
-var counter = 1
+var counter = [5]int{1, 1, 1, 1, 1} // h2-6
+var level = 0
 func accesskey() string {
 
-	if counter == 10 {
-		counter = 1
+	if counter[level] == 10 {
+		counter[level] = 1
 		return "0"
 	}
 
-	ret := strconv.Itoa(counter)
-	counter = counter + 1
+	ret := strconv.Itoa(counter[level])
+	counter[level] = counter[level] + 1
 	return ret
 
 }
 func resetaccess() string {
-	counter = 1
+	counter = [5]int{1, 1, 1, 1, 1}
+	level = 0
+	return ""
+}
+func bumplevel(bump int) string {
+	// we are moving up to a parent so we need to reset our counter for all lower levels
+	if bump < 0 {
+		for i, _ := range counter {
+			if i >= level {
+				counter[i] = 1
+			}
+		}
+	}
+	level += bump
 	return ""
 }
 

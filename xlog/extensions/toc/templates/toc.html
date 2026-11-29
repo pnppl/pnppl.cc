@@ -2,11 +2,13 @@
 <li>
 	<a href="#{{ printf "%s" .ID}}" accesskey="{{ accesskey }}">{{ printf "%s" .Title | decimal }}</a>
 	{{- with .Items }}
+	{{- bumplevel 1 -}}
 	<ol class="menu-list">
 		{{- range . }}
 		{{ template "toc-item" . }}
 		{{ end -}}
 	</ol>
+	{{- bumplevel -1 -}}
 	{{- end }}
 </li>
 {{- end -}}
