@@ -5,8 +5,6 @@ import (
 	"context"
 
 	"github.com/emad-elsaid/xlog"
-	// All official extensions
-	// the flag to disable them seemingly does nothing...
 	_ "github.com/emad-elsaid/xlog/extensions/all"
 	_ "github.com/emad-elsaid/xlog/extensions/autolink_pages"
 	_ "github.com/emad-elsaid/xlog/extensions/custom_widget"
@@ -28,13 +26,11 @@ import (
 	_ "github.com/emad-elsaid/xlog/extensions/sitemap"
 	_ "github.com/emad-elsaid/xlog/extensions/toc"
 	_ "github.com/emad-elsaid/xlog/extensions/frontmatter"
-// hideously lazy hack -- upload_file is actually frontmatter_hash
-	_ "github.com/emad-elsaid/xlog/extensions/upload_file"
+	_ "github.com/emad-elsaid/xlog/extensions/frontmatter_hash"
 	_ "github.com/emad-elsaid/xlog/extensions/search"
-//	disqus = 1bitday
-	_ "github.com/emad-elsaid/xlog/extensions/disqus"
-// github = newest
-	_ "github.com/emad-elsaid/xlog/extensions/github"
+	_ "github.com/emad-elsaid/xlog/extensions/1bitday"
+	_ "github.com/emad-elsaid/xlog/extensions/newest"
+	_ "github.com/emad-elsaid/xlog/extensions/test"
 )
 
 func main() {
