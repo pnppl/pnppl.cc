@@ -28,7 +28,7 @@ type NormalizedPage struct {
 	normalizedName string
 	aliases        []string
 	nodefault      bool
-//	backlinks      []Page
+	backlinks      []Page
 }
 
 type fileInfoByNameLength []*NormalizedPage
@@ -83,7 +83,7 @@ func UpdatePagesList(Page) (err error) {
 			normalizedName: strings.ToLower(firstLine),
 			aliases:        aliases,
 			nodefault:      nodefault,
-//			backlinks:      nil,
+			backlinks:      nil,
 		}
 	})
 
@@ -131,9 +131,9 @@ func countTodos(p Page) (total int, done int) {
 	return
 }
 
-func backlinksSection(p Page) template.HTML {
+func Backlinks(p Page) []Page {
 	if IsIgnoredPath(p.Name()) {
-			return ""
+			return nil
 	}
 
 	pages := MapPage(context.Background(), func(a Page) Page {
@@ -144,8 +144,12 @@ func backlinksSection(p Page) template.HTML {
 
 		return a
 	})
+	return PageTitleSort(pages)
+}
 
-	return Partial("backlinks", Locals{"pages": PageTitleSort(pages)})
+func backlinksSection(p Page) template.HTML {
+	props := Properties(p)
+	return Partial("backlinks", Locals{"pages": props["related"].Value()})
 }
 
 func containLinkTo(n ast.Node, p Page) bool {

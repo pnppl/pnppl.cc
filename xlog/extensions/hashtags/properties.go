@@ -8,7 +8,7 @@ import (
 
 type Prop struct {
 	NameVal string
-	Val     []string
+	Val     any
 }
 
 func (p Prop) Name() string { return p.NameVal }
@@ -19,9 +19,7 @@ func properties(p xlog.Page) []xlog.Property {
 	switch t := p.(type) {
 		default:
 			fmt.Printf("Type error in hashtags/properties.go. Type: %T", t)
-			return props
 		case xlog.DynamicPage:
-			return props
 		case xlog.Page:
 			hashtags := h.hashtagsFor(p)
 			var tags []string
@@ -30,9 +28,13 @@ func properties(p xlog.Page) []xlog.Property {
 			}
 			slices.Sort(tags)
 			props = append(props, Prop{
-					NameVal: "tags",
-					Val:	tags,
-				})
-			return props
+				NameVal: "tags",
+				Val:	tags,
+			})
+			props = append(props, Prop{
+				NameVal: "related",
+				Val:     h.RelatedPages(p),
+			})
 	}
+	return props
 }

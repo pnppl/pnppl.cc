@@ -3,6 +3,7 @@ package toc
 import (
 	"embed"
 	"html/template"
+//	"fmt"
 
 	"github.com/emad-elsaid/xlog"
 )
@@ -32,7 +33,11 @@ func tocWidget(p xlog.Page) template.HTML {
 		return ""
 	}
 
-	tree, err := Inspect(doc, src, MaxDepth(4), Compact(true))
+	props := xlog.Properties(p)
+	backlinks := props["backlinks"].Value().([]xlog.Page)
+	related := props["related"].Value().([]xlog.Page)
+
+	tree, err := Inspect(doc, src, MaxDepth(4), Compact(true), HasBacklinks(len(backlinks) > 0), HasRelated(len(related) > 0))
 	if err != nil {
 		return ""
 	}

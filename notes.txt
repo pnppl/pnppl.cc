@@ -20,8 +20,8 @@ todo:
 	- i have rules that start with both .content and .view, probably can eliminate one
 - make tags by links to posts prettier. maybe swap tags and filename?
 - get rid of shell postprocessing
-	- finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
-		- this isn't *that* big of a deal - stuff without a single heading is probably short anyway - but annoying
+	- x finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
+		- solved in xlog. thought i was doing ok but i just slowed it way the fuck down again
 	- sitemap, epub, and html.fish do not count as postprocessing v_v
 	- orrrr i could add more in an ugly blockquotes kludge
 - pages always show the trailing /

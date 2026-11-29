@@ -44,7 +44,7 @@ func (*Hashtags) Name() string { return "hashtags" }
 func (h *Hashtags) Init() {
 	Get(`/+/tags`, h.tagsHandler)
 	Get(`/+/tag/{tag}`, h.tagHandler)
-	RegisterWidget(WidgetAfterView, 1, h.relatedPages)
+	RegisterWidget(WidgetAfterView, 1, h.relatedPagesHTML)
 	RegisterBuildPage("/+/tags", true)
 	RegisterLink(links)
 	RegisterTemplate(templates, "templates")
@@ -158,9 +158,9 @@ func (h *Hashtags) tagPages(ctx context.Context, hashtag string) []Page {
 	})
 }
 
-func (h *Hashtags) relatedPages(p Page) template.HTML {
+func (h *Hashtags) RelatedPages(p Page) []Page {
 	if IsIgnoredPath(p.Name()) {
-		return ""
+		return nil
 	}
 
 	_, tree := p.AST()
@@ -209,18 +209,6 @@ func (h *Hashtags) relatedPages(p Page) template.HTML {
 
 	// shrink
 	limit := 5
-	/*
-	max_shared := pages_with_counts[pages[0]]
-	min_shared := pages_with_counts[pages[len(pages)-1]]
-	// remove most irrelevant pages
-	// check max != min because we don't want to delete the whole list (eg we still want relateds for single-tag posts)
-	if len(pages) > limit && max_shared != min_shared {
-		pages = slices.DeleteFunc(pages, func(a Page) bool {
-			return pages_with_counts[a] == min_shared
-		})
-	}
-	*/
-	// truncate
 	if len(pages) > limit {
 		// subsort least relevant subset by modtime instead of alpha
 		if pages_with_counts[pages[limit-1]] == pages_with_counts[pages[limit]]	{
@@ -241,9 +229,19 @@ func (h *Hashtags) relatedPages(p Page) template.HTML {
 		pages = pages[:limit]
 	}
 
+	return pages
+}
+
+func (h *Hashtags) relatedPagesHTML(p Page) template.HTML {
+	props := Properties(p)
 	return Partial("related-hashtags-pages", Locals{
-		"pages": pages,
+		"pages": props["related"].Value(),
 	})
+	/*
+	return Partial("related-hashtags-pages", Locals{
+		"pages": h.RelatedPages(p),
+	})
+	*/
 }
 
 func (h *Hashtags) hashtagPages(hashtag Markdown) template.HTML {

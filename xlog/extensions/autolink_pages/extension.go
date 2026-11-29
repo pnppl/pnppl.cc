@@ -28,4 +28,5 @@ func (AutoLinkPages) Init() {
 	MarkdownConverter().Renderer().AddOptions(renderer.WithNodeRenderers(
 		util.Prioritized(&pageLinkRenderer{}, -1),
 	))
+	RegisterProperty(properties)
 }
