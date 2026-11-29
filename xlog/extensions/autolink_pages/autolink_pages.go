@@ -17,7 +17,7 @@ import (
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	east "github.com/emad-elsaid/xlog/markdown/extension/ast"
 	"github.com/pnppl/wikilink"
-	"git.sr.ht/~timetoplatypus/recfile"
+//	"git.sr.ht/~timetoplatypus/recfile"
 )
 
 //go:embed templates
@@ -45,10 +45,7 @@ func UpdatePagesList(Page) (err error) {
 	autolinkPage_lck.Lock()
 	defer autolinkPage_lck.Unlock()
 
-	rec, err := recfile.Load("../../site/txt/aliases.rec")
-	if err != nil {
-		slog.Error(err.Error() + " - couldn't open aliases.rec")
-	}
+	rec := LoadRecfile("aliases")
 
 	ps := MapPage(context.Background(), func(p Page) *NormalizedPage {
 		if IsIgnoredPath(p.Name()) {

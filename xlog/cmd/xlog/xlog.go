@@ -30,7 +30,7 @@ import (
 	_ "github.com/emad-elsaid/xlog/extensions/search"
 	_ "github.com/emad-elsaid/xlog/extensions/1bitday"
 	_ "github.com/emad-elsaid/xlog/extensions/newest"
-	_ "github.com/emad-elsaid/xlog/extensions/test"
+	_ "github.com/emad-elsaid/xlog/extensions/macros"
 )
 
 func main() {

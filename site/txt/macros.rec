@@ -1,0 +1,15 @@
+%rec: Macro
+%doc: Abbreviations to auto-expand during pnppl.cc rendering.
+%allowed: abbr full
+%mandatory: abbr full
+%unique: abbr full
+%singular: abbr
+%key: abbr
+%sort: abbr
+%type: abbr,full line
+
+abbr: IIRC
+full: if I recall correctly
+
+#abbr: RBF
+#full: resting bitch face

@@ -13,7 +13,7 @@ import (
 	"math/rand"
 //	"os/exec"
 	"regexp"
-	"log/slog"
+//	"log/slog"
 
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	gast "github.com/emad-elsaid/xlog/markdown/ast"
@@ -251,19 +251,19 @@ func trim(i string) string {
 	return i[:len(i)-1]
 }
 
-// global var helpers so we can count headings
+// global var helpers so we can count headings, pure derangement, doesn't work well
 var counter = 1
 func accesskey() string {
-	var returni string = ""
-	if counter < 11 {
-		if counter == 10 {
-			returni = "0"
-		} else {
-			returni = strconv.Itoa(counter)
-		}
-		counter = counter + 1
+
+	if counter == 10 {
+		counter = 1
+		return "0"
 	}
-	return returni
+
+	ret := strconv.Itoa(counter)
+	counter = counter + 1
+	return ret
+
 }
 func resetaccess() string {
 	counter = 1
@@ -357,13 +357,13 @@ func tagId(tag string) string {
 	return "#tag-" + nohash
 }
 
+var tags recfile.Database
 func tagDesc(tag string) string {
-	tagClean := strings.Replace(tag, "#", "", 1)
-	rec, err := recfile.Load("../../site/txt/tags.rec")
-	if err != nil {
-		slog.Error(err.Error() + " - couldn't open tags.rec")
+	if len(tags.RecordSets) == 0 {
+		tags = LoadRecfile("tags")
 	}
-	desc, err := GetFromRec("Hashtag", "tag", tagClean, "desc", rec)
+	tagClean := strings.Replace(tag, "#", "", 1)
+	desc, err := GetFromRec("Hashtag", "tag", tagClean, "desc", tags)
 	if err == nil && len(desc) > 0 {
 		return lilWl(lilTag(desc[0]))
 	}
@@ -397,15 +397,15 @@ func wday(day string) string {
 	return day[0:3]
 }
 
+var badges recfile.Database
 func randomBadge() template.HTML {
-	rec, err := recfile.Load("../../site/txt/badges.rec")
-	if err != nil {
-		slog.Error(err.Error() + " - couldn't open badges.rec")
+	if len(badges.RecordSets) == 0 {
+		badges = LoadRecfile("badges")
 	}
 	var img, alt string
 	href := "/about"
-	num := rand.Intn(len(rec.RecordSets[0].Records))
-	badge := rec.RecordSets[0].Records[num]
+	num := rand.Intn(len(badges.RecordSets[0].Records))
+	badge := badges.RecordSets[0].Records[num]
 	for _, field := range badge.Fields {
 		switch field.Name {
 			case "img":
