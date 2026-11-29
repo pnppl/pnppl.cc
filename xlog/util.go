@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"runtime"
 	"path/filepath"
+	"os"
 
 	"github.com/emad-elsaid/xlog/markdown/util"
 	"git.sr.ht/~timetoplatypus/recfile"
@@ -93,11 +94,13 @@ func GetFromRec(rectype string, keyname string, keyval string, fieldname string,
 	return nil, errors.New("No matches")
 }
 
+// print error and crash on fail
 func LoadRecfile(recname string) recfile.Database {
 	_, base, _, _ := runtime.Caller(0)
 	rec, err := recfile.Load(filepath.Dir(base) + "/../site/txt/" + recname + ".rec")
 	if err != nil {
 		slog.Error(err.Error() + " - couldn't open " + recname + ".rec")
+		os.Exit(69)
 	}
 	return rec
 }
