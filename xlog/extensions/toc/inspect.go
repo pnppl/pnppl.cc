@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/emad-elsaid/xlog"
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	"github.com/emad-elsaid/xlog/markdown/util"
+	east "github.com/emad-elsaid/xlog/markdown/extension/ast"
 )
 
 // InspectOption customizes the behavior of Inspect.
@@ -240,6 +242,7 @@ func Inspect(n ast.Node, src []byte, options ...InspectOption) (*TOC, error) {
 		if !ok {
 			return ast.WalkContinue, nil
 		}
+
 		if opts.minDepth > 0 && heading.Level < opts.minDepth {
 			return ast.WalkSkipChildren, nil
 		}
@@ -279,6 +282,12 @@ func Inspect(n ast.Node, src []byte, options ...InspectOption) (*TOC, error) {
 		compactItems(&root.Items)
 	}
 
+	if e, ok := xlog.FindInAST[*east.Footnote](n); ok && e != nil {
+		root.Items = append(root.Items, &Item{
+			Title: []byte("Footnotes"),
+			ID: []byte("Footnotes"),
+		})
+	}
 	return &TOC{Items: root.Items}, err
 }
 
