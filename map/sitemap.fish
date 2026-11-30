@@ -12,6 +12,7 @@ cat $html.1 > $out &&
 # pre AND tt seems to guarantee we get preserved whitespace and monospace text
 echo -n '<pre class="sitemap"><tt class="sitemap">' >> $out &&
 tree --charset=ascii --dirsfirst --noreport --hintro=/dev/null --houtro=/dev/null --du -h -H -'' $in |
+grep -vE '>index\.s?html?' |
 # move size to end
 sd '(\[.+\]).+(<a.+)$' '$2 $1' |
 # remove padding from size
