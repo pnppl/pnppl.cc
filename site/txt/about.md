@@ -33,7 +33,7 @@ Unfortunately, if you're on an Android phone, I think you have to be rooted to i
 
 
 ## Hotkeys
-Buttons with underlined letters can be activated using that letter as the hotkey; [[exactly how depends on the browser.|https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey#:~:text=The%20way%20to%20activate%20the%20accesskey]] On Firefox it's alt-shift-hotkey. You can also navigate through headings with alt-shift-number, but it's currently rather buggy.
+Buttons with underlined letters can be activated using that letter as the hotkey; [[exactly how depends on the browser.|https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey#:~:text=The%20way%20to%20activate%20the%20accesskey]] On Firefox it's alt-shift-hotkey. You can also navigate through headings with alt-shift-number.
 
 
 ## Memberships

@@ -137,19 +137,22 @@ func Backlinks(p Page) []Page {
 	}
 
 	pages := MapPage(context.Background(), func(a Page) Page {
-		_, tree := a.AST()
-		if a.Name() == p.Name() || !containLinkTo(tree, p) || IsIgnoredPath(a.Name()) {
+		if IsIgnoredPath(a.Name()) || a.Name() == p.Name() {
 			return nil
 		}
-
-		return a
+		_, tree := a.AST()
+		if containLinkTo(tree, p) {
+			return a
+		}
+		return nil
 	})
+
 	return PageTitleSort(pages)
 }
 
 func backlinksSection(p Page) template.HTML {
 	props := Properties(p)
-	return Partial("backlinks", Locals{"pages": props["related"].Value()})
+	return Partial("backlinks", Locals{"pages": props["backlinks"].Value()})
 }
 
 func containLinkTo(n ast.Node, p Page) bool {

@@ -253,8 +253,8 @@ func trim(i string) string {
 }
 
 // global var helpers so we can count headings, pure derangement, doesn't work well
-var counter = [5]int{1, 1, 1, 1, 1} // h2-6
-var level = 0
+var counter = [6]int{1, 1, 1, 1, 1, 1} // h1-6
+var level = 1
 func accesskey() string {
 
 	if counter[level] == 10 {
@@ -268,8 +268,8 @@ func accesskey() string {
 
 }
 func resetaccess() string {
-	counter = [5]int{1, 1, 1, 1, 1}
-	level = 0
+	counter = [6]int{1, 1, 1, 1, 1, 1}
+	level = 1
 	return ""
 }
 func bumplevel(bump int) string {
@@ -282,6 +282,10 @@ func bumplevel(bump int) string {
 		}
 	}
 	level += bump
+	// somehow this happened? idk
+	if level < 0 || level > 5 {
+		resetaccess()
+	}
 	return ""
 }
 
