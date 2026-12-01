@@ -252,38 +252,27 @@ func trim(i string) string {
 	return i[:len(i)-1]
 }
 
-// global var helpers so we can count headings, pure derangement, doesn't work well
-var counter = [6]int{1, 1, 1, 1, 1, 1} // h1-6
-var level = 1
+// global var helpers so we can count headings, pure derangement
+var counter = 0 // current accesskey
+var level = 2 // current heading level
 func accesskey() string {
-
-	if counter[level] == 10 {
-		counter[level] = 1
-		return "0"
+	if level == 2 {
+		counter++
 	}
-
-	ret := strconv.Itoa(counter[level])
-	counter[level] = counter[level] + 1
-	return ret
-
+	if counter == 10 {
+		counter = 0
+	}
+	return strconv.Itoa(counter)
 }
 func resetaccess() string {
-	counter = [6]int{1, 1, 1, 1, 1, 1}
-	level = 1
+	counter = 0
+	level = 2
 	return ""
 }
 func bumplevel(bump int) string {
-	// we are moving up to a parent so we need to reset our counter for all lower levels
-	if bump < 0 {
-		for i, _ := range counter {
-			if i >= level {
-				counter[i] = 1
-			}
-		}
-	}
 	level += bump
 	// somehow this happened? idk
-	if level < 0 || level > 5 {
+	if level < 2 || level > 6 {
 		resetaccess()
 	}
 	return ""

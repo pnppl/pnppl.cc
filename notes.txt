@@ -137,8 +137,6 @@ low priority/done:
 		- ! implemented this but it relies on global state and is buggy
 			- i can't pass the number around the template because they only take one arg and it calls itself recursively
 			- i would rather put the accesskeys in the headings themselves instead of the toc, but i don't know how to do this
-				- if i did figure this out, i think i could have key=1 cycle through the first h1 and all its children, key=2 the second h1 and children, etc.
-				- kind of hard to troubleshoot because it behaves differently with the local server than the deployed one
 - reduced title to 70 chars, which is max for gopher. filename still doesn't display quite right.
 	- ! floating it to the right on list pages is stupid and should be changed
 		- or at least figure out what to "clear" to make it look right in netscape 7.2 
