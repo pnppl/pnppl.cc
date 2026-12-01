@@ -20,8 +20,6 @@ type inspectOptions struct {
 	minDepth int
 	maxDepth int
 	compact  bool
-	hasRelated bool
-	hasBacklinks bool
 }
 
 // MinDepth limits the depth of the table of contents.
@@ -177,38 +175,6 @@ func (c compactOption) String() string {
 	return fmt.Sprintf("Compact(%v)", bool(c))
 }
 
-// ---
-
-func HasRelated(hasRelated bool) InspectOption {
-	return hasRelatedOption(hasRelated)
-}
-
-type hasRelatedOption bool
-
-func (r hasRelatedOption) apply(opts *inspectOptions) {
-	opts.hasRelated = bool(r)
-}
-
-func (r hasRelatedOption) String() string {
-	return fmt.Sprintf("HasRelated(%v)", bool(r))
-}
-
-// ---
-
-func HasBacklinks(hasBacklinks bool) InspectOption {
-	return hasBacklinksOption(hasBacklinks)
-}
-
-type hasBacklinksOption bool
-
-func (b hasBacklinksOption) apply(opts *inspectOptions) {
-	opts.hasBacklinks = bool(b)
-}
-
-func (b hasBacklinksOption) String() string {
-	return fmt.Sprintf("HasBacklinks(%v)", bool(b))
-}
-
 // Inspect builds a table of contents by inspecting the provided document.
 //
 // The table of contents is represents as a tree where each item represents a
@@ -241,7 +207,7 @@ func (b hasBacklinksOption) String() string {
 //	 +--- &Item{Title: "Section 3", ID: "section-3"}
 //
 // You may analyze or manipulate the table of contents before rendering it.
-func Inspect(n ast.Node, src []byte, options ...InspectOption) (*TOC, error) {
+func Inspect(n ast.Node, src []byte, p xlog.Page, options ...InspectOption) (*TOC, error) {
 	var opts inspectOptions
 	for _, opt := range options {
 		opt.apply(&opts)
@@ -322,18 +288,24 @@ func Inspect(n ast.Node, src []byte, options ...InspectOption) (*TOC, error) {
 			ID: []byte("Footnotes"),
 		})
 	}
-	if opts.hasBacklinks {
-		root.Items = append(root.Items, &Item{
-			Title: []byte("Backlinks"),
-			ID: []byte("Backlinks"),
-		})
+
+	if p != nil {
+		backlinks := p.Backlinks()
+		related := p.Related()
+		if backlinks != nil && len(backlinks) > 0 {
+			root.Items = append(root.Items, &Item{
+				Title: []byte("Backlinks"),
+				ID: []byte("Backlinks"),
+			})
+		}
+		if related != nil && len(related) > 0 {
+			root.Items = append(root.Items, &Item{
+				Title: []byte("See Also"),
+				ID: []byte("see-also"),
+			})
+		}
 	}
-	if opts.hasRelated {
-		root.Items = append(root.Items, &Item{
-			Title: []byte("See Also"),
-			ID: []byte("see-also"),
-		})
-	}
+
 	return &TOC{Items: root.Items}, err
 }
 

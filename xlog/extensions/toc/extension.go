@@ -34,21 +34,7 @@ func tocWidget(p xlog.Page) template.HTML {
 		return ""
 	}
 
-//	props := xlog.Properties(p)
-//	backlinks := props["backlinks"].Value().([]xlog.Page)
-//	related := props["related"].Value().([]xlog.Page)
-	backlinks := p.Backlinks()
-	hasBl := false
-	if backlinks != nil && len(backlinks) > 0 {
-		hasBl = true
-	}
-	related := p.Related()
-	hasRel := false
-	if related != nil && len(related) > 0 {
-		hasRel = true
-	}
-
-	tree, err := Inspect(doc, src, MaxDepth(4), Compact(true), HasBacklinks(hasBl), HasRelated(hasRel)) //HasBacklinks(len(backlinks) > 0), HasRelated(len(related) > 0))
+	tree, err := Inspect(doc, src, p, MaxDepth(4), Compact(true)) //, HasBacklinks(hasBl), HasRelated(hasRel))
 	if err != nil {
 		return ""
 	}
