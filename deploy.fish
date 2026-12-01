@@ -62,6 +62,7 @@ for file in site/**/*.{zip,epub}
 	ect -9 --strict -zip $file
 end &&
 fish map/sitemap.fish &&
+fish redirect.fish &&
 zip -qr site/txt/!pnppl-html.zip site/sitemap/ &&
 chmod -R 755 site/ &&
 for file in (fdfind -I -t f . site/); chmod 644 $file; end &&
