@@ -7,7 +7,7 @@ import (
 	"github.com/emad-elsaid/xlog"
 	_ "github.com/emad-elsaid/xlog/extensions/all"
 	_ "github.com/emad-elsaid/xlog/extensions/autolink_pages"
-	_ "github.com/emad-elsaid/xlog/extensions/custom_widget"
+//	_ "github.com/emad-elsaid/xlog/extensions/custom_widget"
 	_ "github.com/emad-elsaid/xlog/extensions/date"
 	_ "github.com/emad-elsaid/xlog/extensions/embed"
 	_ "github.com/emad-elsaid/xlog/extensions/hashtags"
@@ -16,13 +16,11 @@ import (
 //	_ "github.com/emad-elsaid/xlog/extensions/html"
 	_ "github.com/emad-elsaid/xlog/extensions/images"
 	_ "github.com/emad-elsaid/xlog/extensions/opengraph"
-	_ "github.com/emad-elsaid/xlog/extensions/pandoc"
+//	_ "github.com/emad-elsaid/xlog/extensions/pandoc"
 	_ "github.com/emad-elsaid/xlog/extensions/photos"
 	_ "github.com/emad-elsaid/xlog/extensions/recent"
 	_ "github.com/emad-elsaid/xlog/extensions/rss"
 	_ "github.com/emad-elsaid/xlog/extensions/shortcode"
-// does urlset call home?
-// unclear, but probably irrelevant -- only used by search engines
 	_ "github.com/emad-elsaid/xlog/extensions/sitemap"
 	_ "github.com/emad-elsaid/xlog/extensions/toc"
 	_ "github.com/emad-elsaid/xlog/extensions/frontmatter"

@@ -14,13 +14,13 @@ import (
 type pageLinkRenderer struct{}
 
 func (h *pageLinkRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
-	reg.Register(KindPageLink, render)
+	reg.Register(xlog.KindPageLink, render)
 }
 
 func render(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
 	if entering {
-		n := node.(*PageLink)
-		url := n.page.Name()
+		n := node.(*xlog.PageLink)
+		url := n.Page.Name()
 
 		// identify linked document by its hashtags and put definitions in tooltip
 		class := "autolink"
@@ -59,7 +59,7 @@ func render(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.
 //			tooltip,
 		)
 
-		if total, done := countTodos(n.page); total > 0 {
+		if total, done := countTodos(n.Page); total > 0 {
 			isDone := ""
 			if total == done {
 				isDone = "is-success"

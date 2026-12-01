@@ -4,7 +4,7 @@ import (
 	"context"
 	"embed"
 	"html/template"
-	"path"
+//	"path"
 	"sort"
 	"strings"
 	"sync"
@@ -14,9 +14,9 @@ import (
 //	"os/exec"
 
 	. "github.com/emad-elsaid/xlog"
-	"github.com/emad-elsaid/xlog/markdown/ast"
+//	"github.com/emad-elsaid/xlog/markdown/ast"
 	east "github.com/emad-elsaid/xlog/markdown/extension/ast"
-	"github.com/pnppl/wikilink"
+//	"github.com/pnppl/wikilink"
 	"git.sr.ht/~timetoplatypus/recfile"
 )
 
@@ -28,7 +28,7 @@ type NormalizedPage struct {
 	normalizedName string
 	aliases        []string
 	nodefault      bool
-	backlinks      []Page
+//	backlinks      []Page
 }
 
 type fileInfoByNameLength []*NormalizedPage
@@ -83,7 +83,7 @@ func UpdatePagesList(Page) (err error) {
 			normalizedName: strings.ToLower(firstLine),
 			aliases:        aliases,
 			nodefault:      nodefault,
-			backlinks:      nil,
+//			backlinks:      nil,
 		}
 	})
 
@@ -130,7 +130,7 @@ func countTodos(p Page) (total int, done int) {
 
 	return
 }
-
+/*
 func Backlinks(p Page) []Page {
 	if IsIgnoredPath(p.Name()) {
 			return nil
@@ -142,6 +142,7 @@ func Backlinks(p Page) []Page {
 		}
 		_, tree := a.AST()
 		if containLinkTo(tree, p) {
+//			_ = p.HasBacklinks("yes")
 			return a
 		}
 		return nil
@@ -149,12 +150,14 @@ func Backlinks(p Page) []Page {
 
 	return PageTitleSort(pages)
 }
+*/
 
 func backlinksSection(p Page) template.HTML {
-	props := Properties(p)
-	return Partial("backlinks", Locals{"pages": props["backlinks"].Value()})
+//	props := Properties(p)
+//	return Partial("backlinks", Locals{"pages": props["backlinks"].Value()})
+	return Partial("backlinks", Locals{"pages": p.Backlinks()})
 }
-
+/*
 func containLinkTo(n ast.Node, p Page) bool {
 	if n.Kind() == KindPageLink {
 		t, _ := n.(*PageLink)
@@ -212,3 +215,4 @@ func containLinkTo(n ast.Node, p Page) bool {
 
 	return false
 }
+*/

@@ -46,6 +46,8 @@ type Page interface {
 	// parts of the page. for example the following "Emoji" function uses it to
 	// extract the first emoji.
 	AST() ([]byte, ast.Node)
+	Backlinks() []Page
+	Related() []Page
 }
 
 type page struct {
@@ -56,6 +58,8 @@ type page struct {
 	ast ast.Node
 	gemAst ast.Node
 	content *Markdown
+	backlinks []Page
+	related []Page
 }
 
 func (p *page) Name() string {
@@ -206,6 +210,18 @@ func (p *page) clearCache() {
 	p.lastUpdate = time.Time{}
 }
 
+func (p *page) Backlinks() []Page {
+	if (p.backlinks == nil) {
+		p.backlinks = Backlinks(p)
+	}
+	return p.backlinks
+}
+func (p *page) Related() []Page {
+	if (p.related == nil) {
+		p.related = RelatedPages(p)
+	}
+	return p.related
+}
 // DynamicPage implement Page interface and allow extensions to define a page to
 // be passed to templates without having underlying file on desk
 type DynamicPage struct {
@@ -220,6 +236,8 @@ func (DynamicPage) Delete() bool			{ return false }
 func (DynamicPage) Write(Markdown) bool     { return false }
 func (DynamicPage) ModTime() time.Time      { return time.Time{} }
 func (DynamicPage) AST() ([]byte, ast.Node) { return nil, nil }
+func (DynamicPage) Backlinks() []Page       { return nil }
+func (DynamicPage) Related() []Page         { return nil }
 func (d DynamicPage) Name() string          { return d.NameVal }
 func (d DynamicPage) Render() template.HTML {
 	if d.RenderFn != nil {

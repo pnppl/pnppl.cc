@@ -70,6 +70,8 @@ func (*Photo) Content() xlog.Markdown   { return "" }
 func (*Photo) Delete() bool             { return false }
 func (*Photo) Write(xlog.Markdown) bool { return false }
 func (*Photo) ModTime() time.Time       { return time.Time{} }
+func (*Photo) Backlinks() []xlog.Page   { return nil }
+func (*Photo) Related() []xlog.Page     { return nil }
 func (*Photo) AST() ([]byte, ast.Node)  { return nil, nil }
 func (p *Photo) Render() template.HTML {
 	return xlog.Partial("photo", xlog.Locals{"photo": p})

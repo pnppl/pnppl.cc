@@ -111,7 +111,7 @@ func (s *pageLinkParser) Parse(parent ast.Node, block text.Reader, pc parser.Con
 
 	n := ast.NewTextSegment(text.NewSegment(start, start+consumedChars))
 	link := &PageLink{
-		page: found,
+		Page: found,
 	}
 	link.AppendChild(link, n)
 	return link

@@ -6,6 +6,7 @@ import (
 //	"fmt"
 
 	"github.com/emad-elsaid/xlog"
+//	"github.com/emad-elsaid/xlog/extensions/autolink_pages"
 )
 
 //go:embed templates
@@ -33,11 +34,21 @@ func tocWidget(p xlog.Page) template.HTML {
 		return ""
 	}
 
-	props := xlog.Properties(p)
-	backlinks := props["backlinks"].Value().([]xlog.Page)
-	related := props["related"].Value().([]xlog.Page)
+//	props := xlog.Properties(p)
+//	backlinks := props["backlinks"].Value().([]xlog.Page)
+//	related := props["related"].Value().([]xlog.Page)
+	backlinks := p.Backlinks()
+	hasBl := false
+	if backlinks != nil && len(backlinks) > 0 {
+		hasBl = true
+	}
+	related := p.Related()
+	hasRel := false
+	if related != nil && len(related) > 0 {
+		hasRel = true
+	}
 
-	tree, err := Inspect(doc, src, MaxDepth(4), Compact(true), HasBacklinks(len(backlinks) > 0), HasRelated(len(related) > 0))
+	tree, err := Inspect(doc, src, MaxDepth(4), Compact(true), HasBacklinks(hasBl), HasRelated(hasRel)) //HasBacklinks(len(backlinks) > 0), HasRelated(len(related) > 0))
 	if err != nil {
 		return ""
 	}

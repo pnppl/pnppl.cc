@@ -22,6 +22,7 @@ todo:
 - get rid of shell postprocessing
 	- x finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
 		- solved in xlog. thought i was doing ok but i just slowed it way the fuck down again
+			- mostly dealt with this. moved meat of related and backlinks into xlog/backlinks-related.go and added them to xlog.Page - the properties i was adding are just functions, they didn't actually save anything. still probably reparses more than necessary and a little slow but way better
 	- sitemap, epub, and html.fish do not count as postprocessing v_v
 	- orrrr i could add more in an ugly blockquotes kludge
 - pages always show the trailing /

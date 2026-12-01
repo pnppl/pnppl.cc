@@ -24,17 +24,19 @@ func properties(p xlog.Page) []xlog.Property {
 			hashtags := h.hashtagsFor(p)
 			var tags []string
 			for _, v := range(hashtags) {
-				tags = append(tags, string(v.value))
+				tags = append(tags, string(v.Value))
 			}
 			slices.Sort(tags)
 			props = append(props, Prop{
 				NameVal: "tags",
 				Val:	tags,
 			})
+			/*
 			props = append(props, Prop{
 				NameVal: "related",
 				Val:     h.RelatedPages(p),
 			})
+			*/
 	}
 	return props
 }
