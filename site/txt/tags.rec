@@ -1,5 +1,5 @@
 %rec: Hashtag
-%doc: Hashtag for posts on pnppl.cc.
+%doc: Hashtag.
 %allowed: tag desc parent child
 %mandatory: tag
 %unique: tag desc

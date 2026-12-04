@@ -1,5 +1,5 @@
 %rec: Alias
-%doc: Alias(es) for a page on pnppl.cc.
+%doc: Alias(es) for a page.
 %allowed: page alias nodefault
 %mandatory: page
 %unique: page nodefault

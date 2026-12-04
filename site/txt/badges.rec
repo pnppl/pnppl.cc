@@ -1,5 +1,5 @@
 %rec: Badge
-%doc: 88x31 badge for rotating display on pnppl.cc.
+%doc: 88x31 badge.
 # img: filename minus .gif and /public/badges/
 # alt: alt text
 # href: target to link to, defaults to about

@@ -1,5 +1,31 @@
 # Digital Death Note
 #project
+
+**Donald John Trump** — messy post-McDonalds ibogaine overdose
+**Alexander Caedmon Karp** — shot by racist stalker
+**Peter Andreas Thiel** — executed for homosexuality
+**Benjamin Netanyahu** — Israeli missile targeting accident
+**Elon Reeve Musk** — bludgeoned with sink by robot
+**Joanne Rowling** — public bathroom sewage flood
+<!-- this line is deranged to avoid abuse being wrapped in para --> <input id="abuse" name="abuse" type="checkbox"><label for="abuse">Show submissions marked as offensive</label>
+<!--#include virtual="/cgi-bin/gb/?$args" -->
+
+<script><!--// the dark side...
+if (document.querySelector) {
+	// clear out and hide URL field (pre-populated with protocol that prevents submission)
+	document.querySelector('input[type=url]').value = '';
+	document.querySelector('div:has(>input[type=url])').style.display = "none";
+	document.querySelector('#gbformurl').style.display = "none";
+	// fix timestamp formatting
+	const timestamps = document.getElementsByClassName('guest-timestamp');
+	for (let stamp of timestamps) {
+		stamp.textContent = stamp.textContent.replaceAll('/', '-');
+	}
+	// label button
+	document.querySelector('input[type=submit]').value = "Write";
+}
+//--></script>
+
 <style><!--
 /* --- death note cover look --- */
 html {
@@ -164,27 +190,3 @@ div:has(>input[name=math]):before {
 	display: inline;
 }
 --></style>
-<!-- ~~~~~~ THE ACTUAL POST CONTENT GOES BELOW  ~~~~~~ -->
-**Donald John Trump** — messy post-McDonalds ibogaine overdose
-**Alexander Caedmon Karp** — shot by racist stalker
-**Peter Andreas Thiel** — executed for homosexuality
-**Benjamin Netanyahu** — Israeli missile targeting accident
-**Elon Reeve Musk** — bludgeoned with sink by robot
-**Joanne Rowling** — public bathroom sewage flood
-<!-- ~~~~~~ THE ACTUAL POST CONTENT GOES ABOVE ~~~~~~ --> <!-- this line is deranged to avoid abuse being wrapped in para --> <input id="abuse" name="abuse" type="checkbox"><label for="abuse">Show submissions marked as offensive</label>
-<!--#include virtual="/cgi-bin/gb/?$args" -->
-<script><!--// the dark side...
-if (document.querySelector) {
-	// clear out and hide URL field (pre-populated with protocol that prevents submission)
-	document.querySelector('input[type=url]').value = '';
-	document.querySelector('div:has(>input[type=url])').style.display = "none";
-	document.querySelector('#gbformurl').style.display = "none";
-	// fix timestamp formatting
-	const timestamps = document.getElementsByClassName('guest-timestamp');
-	for (let stamp of timestamps) {
-		stamp.textContent = stamp.textContent.replaceAll('/', '-');
-	}
-	// label button
-	document.querySelector('input[type=submit]').value = "Write";
-}
-//--></script>

@@ -1,5 +1,5 @@
 %rec: Macro
-%doc: Abbreviations to auto-expand during pnppl.cc rendering.
+%doc: Abbreviation to auto-expand during xlog rendering.
 %allowed: abbr full
 %mandatory: abbr full
 %unique: abbr full

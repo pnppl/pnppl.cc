@@ -1127,8 +1127,8 @@ a.navbar-item:visited {
 #table-of-contents-list .menu-label {
 	margin-bottom: 0;
 }
-/* hide if only one entry */
-.table-of-contents:not(:has(.menu-list li:nth-child(2))) {
+/* hide if two entries or fewer */
+.table-of-contents:not(:has(.menu-list li:nth-child(3))) {
 	display: none;
 }
 /* ==========================================================================

@@ -65,30 +65,6 @@ Buttons with underlined letters can be activated using that letter as the hotkey
 &lt;/a&gt;</pre></code>
 </center>
 
-<style><!--
-#club a:after {
-	content: '';
-}
-#club img,
-#my-badge img {
-	image-rendering: crisp-edges;
-	image-rendering: pixelated;
-}
-#club a:active img {
-	filter: brightness(98%);
-	transform: translate(1px, 1px) scaleX(0.98) scaleY(0.94);
-}
-#mybadge pre,
-#mybadge code {
-	display: block;
-	width: fit-content;
-	max-width: 100%;
-	margin: auto;
-	text-align: left;
-}
---></style>
-
-
 ## Technical details, etc.
 My goal is to have to change as little as possible about my existing approach to writing: plaintext, formatted in whatever way feels right, written in my notes app or shell. I'd like for the software to adapt to me, not the other way around. My one concession is Markdown. I don't really like it, but it's cornered the market, and it's close enough that I'm willing to bend a little. Extensions make it much less painful — particularly Wikilink syntax support. The text files that pnppl.cc is built from are the One True Commonplace, with the website providing some extra features that are nice to have but not required. You can access the original text file for a post with the _txt_ button in the top right corner.
 
@@ -138,3 +114,27 @@ Special thanks also to the people who cultivate, harvest, process, and distribut
 
 
 [^js]: JavaScript is also used on a few other "special" pages: Digital Death Note, Quote Unquote Radio, and some Web Applications. These are generally small, optional snippets; anything non-optional will be specifically marked as such.
+
+
+<style><!--
+#club a:after {
+	content: '';
+}
+#club img,
+#my-badge img {
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
+}
+#club a:active img {
+	filter: brightness(98%);
+	transform: translate(1px, 1px) scaleX(0.98) scaleY(0.94);
+}
+#mybadge pre,
+#mybadge code {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	margin: auto;
+	text-align: left;
+}
+--></style>

@@ -1,7 +1,7 @@
 package macros
 
 import (
-	"embed"
+//	"embed"
 //	"log/slog"
 	"strings"
 //	"fmt"
@@ -10,9 +10,6 @@ import (
 	. "github.com/emad-elsaid/xlog"
 //	"git.sr.ht/~timetoplatypus/recfile"
 )
-
-//go:embed templates
-var templates embed.FS
 
 func init() {
 	loadMacros()
@@ -24,7 +21,6 @@ type Macros struct{}
 func (Macros) Name() string { return "macros" }
 func (Macros) Init() {
 	RegisterPreprocessor(macroPreprocessor)
-	RegisterTemplate(templates, "templates")
 }
 
 var macrosGlobal map[string]string
