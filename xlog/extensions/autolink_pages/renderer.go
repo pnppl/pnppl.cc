@@ -46,6 +46,10 @@ func render(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.
 				// [[a|...]] -> a
 				linkRE := regexp.MustCompile(`\[\[([^|]+)\|[^]]+\]\]`)
 				tooltip = linkRE.ReplaceAllString(tooltip, "$1")
+				// ' : >' -> ':' (clean defs that consist of blockquote)
+				tooltip = strings.Replace(tooltip, " : >", ":", 1)
+				// first ' :' -> :
+				tooltip = strings.Replace(tooltip, " :", ":", 1)
 			}
 		}
 		if len(tooltip) == 0 {
