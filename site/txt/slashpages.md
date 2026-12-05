@@ -14,6 +14,7 @@
 - [[prairieland]]
 - [[privacy]]
 - [[shrine]]
+- [[sitemap]]
 
 ## Site Resources
 - [[+]]
