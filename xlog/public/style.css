@@ -6,7 +6,7 @@
 	--main-l: 100%;
 	--bg-l: 94%;
 	--border-l: 86%;
-	--text-l: 20%;
+/*	--text-l: 20%; */
 /*	--text-strong-l: 10%; */
 	--link-l: 58%;
 /*	--loud-l: 40%; */
@@ -612,7 +612,8 @@ a.tag:active {
 	--msg-h: 221;
 	--msg-s: 14%;
 	--msg-border-l: var(--border-l);
-	--msg-color-l: var(--text-l);
+/*	--msg-color-l: var(--text-l); */
+	--msg-color-l: 20%;
 	--msg-header-bg-l: 21%;
 	--msg-header-color-l: 69%;
 /*	border-radius: 0.375em; */
@@ -1691,12 +1692,19 @@ pre.chroma {
 		--main-l: 0%;
 		--bg-l: 14%;
 		--border-l: 24%;
-		--text-l: 82%;
+/*		--text-l: 82%; */
 /*		--text-strong-l: 93%; */
 		--hover-bg-l-delta: 7%;
 		--active-bg-l-delta: 10%;
 
 	}
+	.message {
+		--msg-color-l: 82%;
+	}
+	.is-danger .message-body {
+		--msg-color-l: 70%;
+	}
+
 	html {
 		background-color: black;
 	}
@@ -1768,10 +1776,6 @@ pre.chroma {
 	code,
 	a.footnote-ref:target {
 		color: #ff6685;
-	}
-
-	.is-danger .message-body {
-		--msg-color-l: 70%;
 	}
 
 	/* --text */
