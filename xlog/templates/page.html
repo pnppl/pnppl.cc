@@ -13,17 +13,13 @@
 		</span>
 		{{- end }}
 	</div>
- 
-	<div class="column is-narrow">
-		<div class="buttons">
-		{{- $page := printf "%s" .page.Name }}
-			{{- with $props }}
-			<a class="button is-small" href="/txt/{{$page}}.md" title="Markdown source" accesskey="x" name="main" rel="alternate" type="text/markdown" charset="UTF-8">
-				<em>t<u class="accel">x</u>t</em>
-			</a>
-			{{- end -}}
-		</div>
-	</div>
+
+	{{- $page := printf "%s" .page.Name }}
+	{{- with $props }}
+	<a class="button is-small" href="/txt/{{$page}}.md" title="Markdown source" accesskey="x" name="main" rel="alternate" type="text/markdown" charset="UTF-8">
+		<em>t<u class="accel">x</u>t</em>
+	</a>
+	{{- end -}}
 </div>
 <div class="view" id="article" role="article">
 	{{- with .page -}}

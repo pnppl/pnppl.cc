@@ -253,15 +253,15 @@ video {
 	 ========================================================================== */
 .message,
 .table,
-.content,
-.buttons, {
+.content/*,
+.buttons,*/ {
 	margin-bottom: 0.5em;
 }
 
 .message:last-child,
 .table:last-child,
-.content:last-child,
-.buttons:last-child {
+.content:last-child/*,
+.buttons:last-child*/ {
 	margin-bottom: 0;
 }
 
@@ -287,6 +287,7 @@ video {
 	font-size: 0.75em;
 	padding: 0.4em 0.35em;
 }
+/*
 .buttons {
 	align-items: center;
 	display: flex;
@@ -294,6 +295,7 @@ video {
 	gap: 0.75em;
 	justify-content: flex-start;
 }
+*/
 
 /* === Content === */
 .content li + li {
@@ -645,10 +647,12 @@ a.navbar-item.active:active {
 	flex-shrink: 1;
 /*	padding: 0.75em; */
 }
+/*
 .column.is-narrow {
 	flex: none;
 	width: unset;
 }
+*/
 .columns {
 	margin-bottom: 0.5em;
 	display: flex;
@@ -682,6 +686,7 @@ a.navbar-item.active:active {
 .view {
 	counter-reset: h2;
 }
+/*
 .view p > img:only-child {
 	display: block;
 	margin-right: auto;
@@ -694,21 +699,17 @@ a.navbar-item.active:active {
 	max-height: 20em;
 	width: 100%;
 }
+*/
 .view h1,
 .view h2,
 .view h3,
 .view h4,
 .view h5,
 .view h6 {
-/*	border-bottom: 2px solid var(--bg); */
 	border-bottom: 2px solid;
 	padding-bottom: 0.5em;
 	display: flex; /* for ^ button */
 }
-/*.content .view h1, */
-/*.content .view h2 { */
-/*	margin: 2em 0 1em 0; */
-/*} */
 .view h1 {
 	counter-reset: h2;
 	counter-reset: h3;
@@ -749,13 +750,6 @@ h4 .head-sect:after {
 	counter-increment: h4;
 	content: counter(h2) "." counter(h3) "." counter(h4) ".";
 }
-/* now that we show headings as flex, we have to do this or the period can break to the next line... */
-.head-sect {
-	display: flex;
-}
-/* h1.hashtag-name-noinc:before { */
-/* 	content: ""; */
-/* } */
 
 /* Link decorators */
 /* if i don't do this my annotations are stubbornly annotated */
