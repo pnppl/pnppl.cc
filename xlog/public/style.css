@@ -3,7 +3,7 @@
 	 ========================================================================== */
 :root {
 	/* Lightness values that change in dark mode */
-	--main-l: 100%;
+/*	--main-l: 100%; */
 	--bg-l: 94%;
 /*	--border-l: 86%; */
 /*	--text-l: 20%; */
@@ -574,7 +574,7 @@ a.tag:active {
 	appearance: none;
 	/* compat: white fallback before var() for old browsers */
 	background-color: white;
-	background-color: hsl(221, 14%, calc(var(--main-l) + var(--menu-item-bg-l-delta)));
+	background-color: hsl(221, 14%, calc(100% + var(--menu-item-bg-l-delta)));
 	border: none;
 	border-radius: 0.25em;
 	color: black;
@@ -1691,7 +1691,7 @@ pre.chroma {
 	:root {
 /*		--link-l: 73%; */
 /*		--loud-l: 70%; */
-		--main-l: 0%;
+/*		--main-l: 0%; */
 		--bg-l: 14%;
 /*		--border-l: 24%; */
 /*		--text-l: 82%; */
@@ -1788,6 +1788,10 @@ pre.chroma {
 	.menu-list > a,
 	.menu-list li > a {
 		color: #cbcfd8;
+	}
+	.menu-list > a,
+	.menu-list li > a {
+		background-color: hsl(221, 14%, calc(0% + var(--menu-item-bg-l-delta)));
 	}
 
 	/* --link-l */
