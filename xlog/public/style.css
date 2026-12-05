@@ -4,7 +4,7 @@
 :root {
 	/* Lightness values that change in dark mode */
 /*	--main-l: 100%; */
-	--bg-l: 94%;
+/*	--bg-l: 94%; */
 /*	--border-l: 86%; */
 /*	--text-l: 20%; */
 /*	--text-strong-l: 10%; */
@@ -534,7 +534,7 @@ div.icon-text {
 .tag {
 	--tag-bg-l-delta: 0%;
 	align-items: center;
-	background-color: hsl(221, 14%, calc(var(--bg-l) + var(--tag-bg-l-delta)));
+	background-color: hsl(221, 14%, calc(94% + var(--tag-bg-l-delta)));
 	border-radius: 0.375em;
 /*	color: var(--text); */
 	color: #2c303a;
@@ -645,7 +645,7 @@ a.tag:active {
 .message .message-body {
 	color: hsl(var(--msg-h), var(--msg-s), var(--msg-color-l));
 	font-size: 1em;
-	background-color: hsl(var(--msg-h), var(--msg-s), var(--bg-l));
+	background-color: hsl(var(--msg-h), var(--msg-s), 94%);
 	border-left: 0.25em solid hsl(var(--msg-h), var(--msg-s), var(--msg-border-l));
 	border-radius: 0.25em;
 	padding: 1.25em 1.5em;
@@ -1692,7 +1692,7 @@ pre.chroma {
 /*		--link-l: 73%; */
 /*		--loud-l: 70%; */
 /*		--main-l: 0%; */
-		--bg-l: 14%;
+/*		--bg-l: 14%; */
 /*		--border-l: 24%; */
 /*		--text-l: 82%; */
 /*		--text-strong-l: 93%; */
@@ -1706,6 +1706,12 @@ pre.chroma {
 	}
 	.is-danger .message-body {
 		--msg-color-l: 70%;
+	}
+	.message .message-body {
+		background-color: hsl(var(--msg-h), var(--msg-s), 14%);
+	}
+	.tag {
+		background-color: hsl(221, 14%, calc(14% + var(--tag-bg-l-delta)));
 	}
 
 	html {
