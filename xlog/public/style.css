@@ -8,7 +8,7 @@
 	--border-l: 86%;
 /*	--text-l: 20%; */
 /*	--text-strong-l: 10%; */
-	--link-l: 58%;
+/*	--link-l: 58%; */
 /*	--loud-l: 40%; */
 	--hover-bg-l-delta: -6%;
 	--active-bg-l-delta: -10%;
@@ -205,7 +205,8 @@ a {
 }
 a,
 #search a {
-	color: hsl(233, 100%, var(--link-l));
+/*	color: hsl(233, 100%, var(--link-l)); */
+	color: #2942ff;
 	text-decoration: underline;
 }
 a:visited,
@@ -1687,7 +1688,7 @@ pre.chroma {
 	 ========================================================================== */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--link-l: 73%;
+/*		--link-l: 73%; */
 /*		--loud-l: 70%; */
 		--main-l: 0%;
 		--bg-l: 14%;
@@ -1785,6 +1786,12 @@ pre.chroma {
 	.menu-list > a,
 	.menu-list li > a {
 		color: #cbcfd8;
+	}
+
+	/* --link-l */
+	a,
+	#search a {
+		color: #7585ff;
 	}
 
 	/* Dracula syntax theme */
