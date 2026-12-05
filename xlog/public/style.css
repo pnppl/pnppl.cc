@@ -35,17 +35,23 @@ blockquote,
 pre,
 hr,
 h1,
-h2 {
+h2,
+input,
+.subtitle {
 	margin: 0;
 	padding: 0;
 }
 ul {
 	list-style: none;
 }
-/* button, */
-input {
-	margin: 0;
+*,
+*:before,
+*:after {
+	box-sizing: inherit;
+	border-radius: 0;
 }
+
+/* === base === */
 html {
 	background-color: white;
 	box-sizing: border-box;
@@ -57,17 +63,20 @@ html {
 /*	some webkit bullshit */
 	text-size-adjust: 100%;
 }
-*,
-*:before,
-*:after {
-	box-sizing: inherit;
-}
 body {
 	color: #2c303a;
 	font-size: 1em;
 	font-weight: 400;
 	line-height: 1.5;
 	padding: 0.75em 0;
+}
+:focus-visible {
+	outline: medium solid lightseagreen;
+	outline-offset: 1px;
+	z-index: 1;
+}
+:active {
+	outline-width: thin;
 }
 
 /* === Table === */
@@ -108,22 +117,6 @@ table th:not([align]),
 		Victor Mono Medium,
 		serif;
 }
-em > em,
-em > i,
-i > i,
-i > em {
-	font-style: normal;
-}
-code,
-code *,
-pre.chroma,
-tt {
-	font-family:
-		Victor Mono Medium,
-		monospace,
-		monospace;
-	font-variant-numeric: tabular-nums;
-}
 h1,
 h2,
 h3,
@@ -132,6 +125,10 @@ h5,
 h6 {
 	font-style: italic;
 }
+em > em,
+em > i,
+i > i,
+i > em,
 h1 em,
 h2 em,
 h3 em,
@@ -140,6 +137,26 @@ h5 em,
 h6 em {
 	font-style: normal;
 }
+code,
+code *,
+pre.chroma,
+tt,
+#RSS {
+	font-family:
+		Victor Mono Medium,
+		monospace,
+		monospace;
+	font-variant-numeric: tabular-nums;
+}
+strong {
+	color: #16181d;
+	font-weight: bolder;
+}
+time {
+	font-weight: bold;
+}
+
+/* === headings === */
 h1,
 h2,
 h3 {
@@ -151,13 +168,6 @@ h5,
 h6 {
 	font-weight: bold;
 	font-size: 110%;
-}
-strong {
-	color: #16181d;
-	font-weight: bolder;
-}
-time {
-	font-weight: bold;
 }
 .title {
 	word-break: break-word;
@@ -172,30 +182,84 @@ time {
 	font-weight: normal;
 	text-align: center;
 	font-size: 110%;
-	margin: 0;
-	padding: 0;
 }
 span.subtitle {
 	font-size: 80%;
 }
-/* === Base Elements === */
-:focus-visible {
-	outline: medium solid lightseagreen;
-	outline-offset: 1px;
-	z-index: 1;
+.content {
+	counter-reset: h2;
 }
-:active {
-	outline-width: thin;
+h2#Footnotes, /* omg fix this */
+.content h1,
+h2 {
+	margin-top: 1.75em;
+}
+h3 {
+	margin-top: 1.5em;
+}
+.content h1:first-child,
+h2:first-child,
+h3:first-child {
+	margin-top: 0;
+}
+.content h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: #16181d;
+	line-height: 1.125;
+	margin-bottom: 0.5em;
+	border-bottom: 2px solid;
+	padding-bottom: 0.5em;
+	display: flex; /* for ^ button */
+	border-color: #EEEFF2;
+	background-clip: content-box;
+}
+h1 {
+	counter-reset: h2;
+	counter-reset: h3;
+}
+h2 {
+	counter-reset: h3;
+}
+h3 {
+	counter-reset: h4;
+}
+a.head-sect,
+a.to-toc {
+	font-style: normal;
+	color: lightblue;
+	display: inline;
+	 display: flex;
+}
+a.to-toc {
+	margin-left: auto;
+}
+a.head-sect:visited,
+a.to-toc:visited {
+	color: violet;
+}
+.head-sect:after {
+	color: hsl(221, 14%, 71%);
+	padding-left: 2px;
+}
+h2 .head-sect:after {
+	counter-increment: h2;
+	content: counter(h2) ".";
+}
+h3 .head-sect:after {
+	counter-increment: h3;
+	content: counter(h2) "." counter(h3) ".";
+}
+h4 .head-sect:after {
+	counter-increment: h4;
+	content: counter(h2) "." counter(h3) "." counter(h4) ".";
 }
 
-code {
-	color: #cc0029;
-	counter-reset: lineNo;
-	font-size: 0.875em;
-	font-weight: normal;
-	padding: 0.2em 0.5em;
-}
 
+/* === Elements === */
 /* definition list elements. definition term; definition... definition */
 dt {
 	font-weight: bold;
@@ -207,6 +271,14 @@ dt {
 /* dd { */
 /* 	font-style: italic; */
 /* } */
+
+code {
+	color: #cc0029;
+	counter-reset: lineNo;
+	font-size: 0.875em;
+	font-weight: normal;
+	padding: 0.2em 0.5em;
+}
 pre {
 	color: #2c303a;
 	font-size: 0.875em;
@@ -221,6 +293,7 @@ pre code {
 	font-size: 1em;
 	padding: 0;
 }
+
 hr {
 	margin: 1.5em auto;
 	width: 90%;
@@ -232,10 +305,6 @@ img {
 }
 input[type="checkbox"] {
 	vertical-align: baseline;
-}
-.table-of-contents summary::marker {
-	display: none;
-	content: "";
 }
 video {
 	display: block;
@@ -289,10 +358,6 @@ video {
 */
 
 /* === Content === */
-.content {
-	counter-reset: h2;
-}
-
 .content li + li {
 	margin-top: 0.25em;
 }
@@ -313,44 +378,6 @@ video {
 	margin-bottom: 0;
 }
 
-h2#Footnotes, /* omg fix this */
-.content h1,
-.content h2 {
-	margin-top: 1.75em;
-}
-.content h3 {
-	margin-top: 1.5em;
-}
-.content h1:first-child,
-.content h2:first-child,
-.content h3:first-child {
-	margin-top: 0;
-}
-.content h1,
-.content h2,
-.content h3,
-.content h4,
-.content h5,
-.content h6 {
-	color: #16181d;
-	line-height: 1.125;
-	margin-bottom: 0.5em;
-	border-bottom: 2px solid;
-	padding-bottom: 0.5em;
-	display: flex; /* for ^ button */
-	border-color: #EEEFF2;
-	background-clip: content-box;
-}
-.content h1 {
-	counter-reset: h2;
-	counter-reset: h3;
-}
-.content h2 {
-	counter-reset: h3;
-}
-.content h3 {
-	counter-reset: h4;
-}
 .content blockquote,
 .quote-attr {
 	border-left: 5px solid #D6D9E0;
@@ -386,12 +413,6 @@ h2#Footnotes, /* omg fix this */
 }
 .content ul ul ul {
 	list-style-type: square;
-}
-.content pre {
-	overflow-x: auto;
-	padding: 1.25em 1.5em;
-	white-space: pre;
-	word-wrap: normal;
 }
 .content sup,
 .content sub {
@@ -452,7 +473,6 @@ div.icon-text {
 	background-color: white;
 	background-color: hsl(221, 14%, calc(100% + var(--menu-item-bg-l-delta)));
 	border: none;
-	border-radius: 0.25em;
 	color: black;
 	color: #2c303a;
 	display: block;
@@ -591,10 +611,6 @@ a.navbar-item.active:active {
 	border-width: 0 1px 1px 0;
 	border-style: solid;
 	padding: 0px 5px;
-	font-family:
-		Victor Mono Medium,
-		monospace,
-		monospace;
 	font-weight: bolder;
 }
 
@@ -610,13 +626,14 @@ a.navbar-item.active:active {
 	left: 0;
 }
 
-/*  taskbar look  */
-/* .navbar-menu { */
-/*  background-color: silver; */
-/*  gap: 2px; */
-/*  padding: 2px; */
-/* } */
-
+/* taskbar look */
+/*
+.navbar-menu {
+	background-color: silver;
+	gap: 2px;
+	padding: 2px;
+}
+*/
 
 /* Photos */
 .photos {
@@ -667,7 +684,7 @@ a.navbar-item.active:active {
 	text-decoration-skip-ink: none;
 }
 
-/* === links and heading counters === */
+/* === links and targets === */
 a,
 #search a {
 	color: #2942ff;
@@ -682,38 +699,6 @@ a:visited,
 a strong {
 	color: currentColor;
 }
-a.head-sect,
-a.to-toc {
-	font-style: normal;
-	color: lightblue;
-	display: inline;
-	 display: flex;
-}
-a.to-toc {
-	margin-left: auto;
-}
-a.head-sect:visited,
-a.to-toc:visited {
-	color: violet;
-}
-.head-sect:after {
-	color: hsl(221, 14%, 71%);
-	padding-left: 2px;
-}
-h2 .head-sect:after {
-	counter-increment: h2;
-	content: counter(h2) ".";
-}
-h3 .head-sect:after {
-	counter-increment: h3;
-	content: counter(h2) "." counter(h3) ".";
-}
-h4 .head-sect:after {
-	counter-increment: h4;
-	content: counter(h2) "." counter(h3) "." counter(h4) ".";
-}
-
-/* Link decorators */
 /* if i don't do this my annotations are stubbornly underlined */
 a {
 	text-decoration: none;
@@ -815,7 +800,6 @@ a.button.is-small {
 	border-color: #F0F0F0 #0B0B0B #0B0B0B #F0F0F0;
 	background-color: silver;
 	color: black;
-	border-radius: 0;
 	text-align: center;
 }
 a.navbar-item:active,
@@ -825,6 +809,10 @@ a.navbar-item.active {
 }
 a.navbar-item:visited {
 	color: black;
+}
+.table-of-contents summary::marker {
+	display: none;
+	content: "";
 }
 .menu-label {
 	background-color: purple;
@@ -867,7 +855,6 @@ a.navbar-item:visited {
 #table-of-contents-list ol a {
 	border: 2px solid;
 	border-color: #0B0B0B #F0F0F0 #F0F0F0 #0B0B0B;
-	border-radius: 0;
 }
 #table-of-contents-list ol,
 #table-of-contents-list .menu-label {
@@ -1000,7 +987,6 @@ pre.chroma {
 	max-width: 100%;
 /*	margin-right: inherit; */
 	margin-right: 1em;
-	border-radius: 0;
 	border-style: dotted solid;
 	border-width: 2px 1px;
 	border-color: darkgray;
