@@ -17,7 +17,7 @@
 /*	--main: hsl(221, 14%, var(--main-l)); */
 /*	--bg: hsl(221, 14%, var(--bg-l)); */
 /*	--border: hsl(221, 14%, var(--border-l)); */
-	--text: hsl(221, 14%, var(--text-l));
+/*	--text: hsl(221, 14%, var(--text-l)); */
 /*	--text-strong: hsl(221, 14%, var(--text-strong-l)); */
 /*	--code: hsl(348, 100%, var(--loud-l)); */
 
@@ -77,7 +77,8 @@ th {
 }
 body {
 /*	color: #2E333D; */
-	color: var(--text);
+/*	color: var(--text); */
+	color: #2c303a;
 	font-size: 1em;
 	font-weight: 400;
 	line-height: 1.5;
@@ -249,7 +250,8 @@ dt {
 /* } */
 pre {
 /*	background-color: var(--bg); */
-	color: var(--text);
+/*	color: var(--text); */
+	color: #2c303a;
 	font-size: 0.875em;
 	overflow-x: auto;
 	padding: 1.25em 1.5em;
@@ -533,7 +535,8 @@ div.icon-text {
 	align-items: center;
 	background-color: hsl(221, 14%, calc(var(--bg-l) + var(--tag-bg-l-delta)));
 	border-radius: 0.375em;
-	color: var(--text);
+/*	color: var(--text); */
+	color: #2c303a;
 	display: inline;
 	display: inline-flex;
 	font-size: 0.75em;
@@ -574,7 +577,8 @@ a.tag:active {
 	border: none;
 	border-radius: 0.25em;
 	color: black;
-	color: var(--text);
+/*	color: var(--text); */
+	color: #2c303a;
 	display: block;
 	font-family: inherit;
 	font-size: 1em;
@@ -1768,6 +1772,15 @@ pre.chroma {
 
 	.is-danger .message-body {
 		--msg-color-l: 70%;
+	}
+
+	/* --text */
+	body,
+	pre,
+	.tag,
+	.menu-list > a,
+	.menu-list li > a {
+		color: #cbcfd8;
 	}
 
 	/* Dracula syntax theme */
