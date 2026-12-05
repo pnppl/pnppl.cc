@@ -412,6 +412,7 @@ func randomBadge() template.HTML {
 	}
 	var img, alt string
 	href := "/about"
+	press := true
 	num := rand.Intn(len(badges.RecordSets[0].Records))
 	badge := badges.RecordSets[0].Records[num]
 	for _, field := range badge.Fields {
@@ -422,6 +423,10 @@ func randomBadge() template.HTML {
 				alt = string(field.Value)
 			case "href":
 				href = string(field.Value)
+			case "press":
+				if field.Value == "0" {
+					press = false
+				}
 		}
 	}
 
@@ -493,10 +498,23 @@ func randomBadge() template.HTML {
 		href = "/about"
 	}
 */
+	class := ""
+	if !press {
+		class = "no-press"
+	}
 
-	return template.HTML(fmt.Sprintf(`<a id="badge" href="%s">
+	style := ""
+	if strings.HasSuffix(img, "-anim") {
+		static := strings.Replace(img, "-anim", "-static", 1)
+		style = "<style><!-- @media (prefers-reduced-motion: reduce) { #badge-img {--badge: url(/public/badges/"
+		style = style + static
+		style = style + ".gif)} } --></style>"
+	}
+
+	return template.HTML(fmt.Sprintf(`<a id="badge" href="%s" class="%s">
 						<img id="badge-img" src="/public/badges/%s.gif" alt="%s" width="88" height="31">
-					</a>`, href, img, alt))
+					</a>
+					%s`, href, class, img, alt, style))
 }
 
 // decimal-encoded character entities

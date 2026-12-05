@@ -855,11 +855,15 @@ a.navbar-item:visited {
 }
 
 /* === badge and footer === */
+/*
 #badge:has(img[src$="btmi.gif"]),
 #badge:has(img[src$="invalid-css-red.gif"]),
 #badge:has(img[src$="invalid-html.gif"]) {
+*/
+.no-press {
 	--badge-press: none;
 }
+/* now generated automatically if filename ends in -anim
 @media (prefers-reduced-motion: reduce) {
 	#badge-img[src$="fish.gif"] { --badge: url(/public/badges/fish-static.gif); }
 	#badge-img[src$="lain.gif"] { --badge: url(/public/badges/lain-static.gif); }
@@ -869,6 +873,7 @@ a.navbar-item:visited {
 	#badge-img[src$="insecure-crt.gif"] { --badge: url(/public/badges/insecure-crt-static.gif); }
 	#badge-img[src$="handthing.gif"] { --badge: url(/public/badges/handthing-static.gif); }
 }
+*/
 #badge-img {
 	content: var(--badge) / "about";
 	/* fallback: pixelated is standard, crisp-edges for Safari */

@@ -3,7 +3,7 @@
 # img: filename minus .gif and /public/badges/
 # alt: alt text
 # href: target to link to, defaults to about
-%allowed: img href alt
+%allowed: img href alt press
 %mandatory: img alt
 %unique: img href alt
 %singular: img
@@ -11,6 +11,7 @@
 %key: img
 %sort: img
 %type: img,href,alt line
+%type: press bool
 
 img: bgdc-ga-j
 alt: BE GAY DO CRIME on rainbow/black flag
@@ -26,14 +27,16 @@ alt: BE GAY DO CRIME on genderqueer/black flag
 
 img: invalid-html
 alt: W3C validator result: HTML ??? X
+press: 0
 
 img: invalid-css-red
 alt: W3C validator result: CSS level ‽ X
+press: 0
 
 img: my-anarchy-now
 alt: ANARCHY NOW! 1312
 
-img: online
+img: online-anim
 alt: Cords plugged together show you're ON-LINE
 
 img: she-her
@@ -50,40 +53,41 @@ href: /shrine/cj
 img: btmi
 alt: BOMB THE MUSIC INDUSTRY!
 href: http://qur.pnppl.cc/
+press: 0
 
 # should make it fit with the other badges better and/or make an animated version
 img: steal
 alt: STEAL THIS SITE
 href: https://git.gay/pnppl/pnppl.cc
 
-img: civ
+img: civ-anim
 alt: INDUSTRIAL CIVILIZATION IS MY ENDOCRINE SYSTEM
 href: https://hrt.pnppl.cc
 
-img: insecure-crt
+img: insecure-crt-anim
 alt: HTTP (anxious CRT face) this website is a litle insecure
 href: http://insecure.club/
 
-img: fish
+img: fish-anim
 alt: <3 fish shell
 href: https://fishshell.com/
 
-img: gravity-wells
+img: gravity-wells-anim
 alt: no gods, no masters, no gravity wells
 href: https://blueshifted.net/
 
-img: handthing
+img: handthing-anim
 alt: you still doing that hand thing?
 href: http://handthing.party/
 
-img: lain
+img: lain-anim
 alt: LET'S ALL LOVE LAIN!
 href: https://fauux.neocities.org/lovelain
 
-img: nano-88x31
+img: nano
 alt: made with GNU nano
 href: https://nano-editor.org/
 
-img: victor-8831-wide
+img: victor
 alt: best viewed in Victor Mono
 href: https://rubjo.github.io/victor-mono/
