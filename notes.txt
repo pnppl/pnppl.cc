@@ -11,6 +11,7 @@ todo:
 		- can also indent the following text with eg h2 ~ p: margin-left
 		- should we try to wrap sections in <details>?
 	- switch to a preprocessor to eliminate variables?
+	- var removal: should be down to hover deltas and msg crap
 	- had gotten rid of negative margins but they're back in the death note <_< >_>
 		- put one back for quote-attr...
 	- most (xlog) pages are too wide in Dillo and cause horizontal scroll

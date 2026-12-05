@@ -2,28 +2,23 @@
 	 Variables
 	 ========================================================================== */
 :root {
-	/* Lightness values that change in dark mode */
-/*	--main-l: 100%; */
-/*	--bg-l: 94%; */
-/*	--border-l: 86%; */
-/*	--text-l: 20%; */
-/*	--text-strong-l: 10%; */
-/*	--link-l: 58%; */
-/*	--loud-l: 40%; */
 	--hover-bg-l-delta: -6%;
 	--active-bg-l-delta: -10%;
-
-	/* Computed colors (depend on lightness values above) */
-/*	--main: hsl(221, 14%, var(--main-l)); */
-/*	--bg: hsl(221, 14%, var(--bg-l)); */
-/*	--border: hsl(221, 14%, var(--border-l)); */
-/*	--text: hsl(221, 14%, var(--text-l)); */
-/*	--text-strong: hsl(221, 14%, var(--text-strong-l)); */
-/*	--code: hsl(348, 100%, var(--loud-l)); */
-
-	/* Constants */
-/*	--navbar-height: 2.75em; */
-/*	--column-gap: -0.75em; */
+	--tag-bg-l-delta: 0%;
+	--menu-item-bg-l-delta: 0%;
+}
+/* i keep wanting to get rid of these but i feel like they make it easier to see what you're clicking and distinguish different kinds of links */
+a.tag:hover {
+	--tag-bg-l-delta: var(--hover-bg-l-delta);
+}
+a.tag:active {
+	--tag-bg-l-delta: var(--active-bg-l-delta);
+}
+.menu-list a:hover {
+	--menu-item-bg-l-delta:var(--hover-bg-l-delta)
+}
+.menu-list a:active {
+	--menu-item-bg-l-delta:var(--active-bg-l-delta)
 }
 
 /* ==========================================================================
@@ -52,7 +47,6 @@ input {
 }
 html {
 	background-color: white;
-/*	background-color: var(--main); */
 	box-sizing: border-box;
 	font-size: 1em;
 /*	min-width: 300px; */
@@ -76,8 +70,6 @@ th {
 	padding: 0;
 }
 body {
-/*	color: #2E333D; */
-/*	color: var(--text); */
 	color: #2c303a;
 	font-size: 1em;
 	font-weight: 400;
@@ -137,12 +129,7 @@ h6 {
 	font-weight: bold;
 	font-size: 110%;
 }
-/* h6 { */
-/* 	font-weight: bold; */
-/* 	font-size: 100%; */
-/* } */
 strong {
-/*	color: var(--text-strong); */
 	color: #16181d;
 	font-weight: bolder;
 }
@@ -151,31 +138,12 @@ time {
 }
 .title {
 	word-break: break-word;
-/*	color: var(--text-strong); */
 	color: #16181d;
 	font-size: 150%;
 	font-weight: bold;
 	line-height: 1.125;
 	margin: 1em;
 }
-/*.title em, */
-/*.title span { */
-/*	font-weight: inherit; */
-/*} */
-/*.title sub, */
-/*.title sup { */
-/*	font-size: 0.75em; */
-/*} */
-/*.title .tag { */
-/*	vertical-align: middle; */
-/*} */
-/*.title strong { */
-/*	color: inherit; */
-/*	font-weight: inherit; */
-/*} */
-/*.title:has(+ .subtitle) { */
-/*	margin-bottom: 0; */
-/*} */
 .subtitle {
 	font-style: normal;
 	font-weight: normal;
@@ -190,8 +158,6 @@ span.subtitle {
 /* ==========================================================================
 	 Base Elements
 	 ========================================================================== */
-/* a, */
-/* button { */
 a {
 	cursor: pointer;
 }
@@ -205,7 +171,6 @@ a {
 }
 a,
 #search a {
-/*	color: hsl(233, 100%, var(--link-l)); */
 	color: #2942ff;
 	text-decoration: underline;
 }
@@ -218,26 +183,14 @@ a strong {
 	color: currentColor;
 }
 
-/* button { */
-/*	appearance: none; */
-/*	background: none; */
-/*	border: none; */
-/*	color: inherit; */
-/*	font-family: inherit; */
-/*	font-size: 1em; */
-/*	margin: 0; */
-/*	padding: 0; */
-/* } */
-
 code {
-/*	background-color: var(--bg); */
-/*	color: var(--code); */
 	color: #cc0029;
 	counter-reset: lineNo;
 	font-size: 0.875em;
 	font-weight: normal;
 	padding: 0.2em 0.5em;
 }
+
 /* definition list elements. definition term; definition... definition */
 dt {
 	font-weight: bold;
@@ -250,8 +203,6 @@ dt {
 /* 	font-style: italic; */
 /* } */
 pre {
-/*	background-color: var(--bg); */
-/*	color: var(--text); */
 	color: #2c303a;
 	font-size: 0.875em;
 	overflow-x: auto;
@@ -265,13 +216,7 @@ pre code {
 	font-size: 1em;
 	padding: 0;
 }
-/*
-pre.indented {
-	all: inherit;
-}
-*/
 hr {
-/*	border-color: var(--bg); */
 	margin: 1.5em auto;
 	width: 90%;
 }
@@ -291,7 +236,6 @@ table th:not([align]) {
 	text-align: inherit;
 }
 table th {
-/*	color: var(--text-strong); */
 	color: #16181d;
 }
 .table-of-contents summary::marker {
@@ -307,14 +251,6 @@ video {
 /* ==========================================================================
 	 Components
 	 ========================================================================== */
-/* Block spacing ----------------------------------------------------------- */
-/*.message:not(:last-child), */
-/*.table:not(:last-child), */
-/*.content:not(:last-child), */
-/*.buttons:not(:last-child) { */
-/*	margin-bottom: 0.5em; */
-/*} */
-
 .message,
 .table,
 .content,
@@ -329,7 +265,7 @@ video {
 	margin-bottom: 0;
 }
 
-/* Button ------------------------------------------------------------------ */
+/* === Button === */
 /* Base layout only; visual style (bg, border, color) set by Win95 Chrome */
 .button {
 	align-items: center;
@@ -347,14 +283,6 @@ video {
 	white-space: nowrap;
 	outline-offset: 0;
 }
-/*.button .icon { */
-/*.button .icon.is-small { */
-/*	height: 1.5em; */
-/*	width: 1.5em; */
-/*} */
-/*.button .icon { */
-/*	margin: 0 -0.5em; */
-/*} */
 .button.is-small {
 	font-size: 0.75em;
 	padding: 0.4em 0.35em;
@@ -367,20 +295,10 @@ video {
 	justify-content: flex-start;
 }
 
-/* Content ----------------------------------------------------------------- */
+/* === Content === */
 .content li + li {
 	margin-top: 0.25em;
 }
-
-/*.content p:not(:last-child), */
-/*.content ol:not(:last-child), */
-/*.content ul:not(:last-child), */
-/*.content blockquote:not(:last-child), */
-/*.content pre:not(:last-child), */
-/*.content table:not(:last-child) { */
-/*	margin-bottom: 1em; */
-/*} */
-
 
 .content p,
 .content ol,
@@ -417,14 +335,12 @@ h2#Footnotes, /* omg fix this */
 .content h4,
 .content h5,
 .content h6 {
-/*	color: var(--text-strong); */
 	color: #16181d;
 	line-height: 1.125;
 	margin-bottom: 0.5em;
 }
 .content blockquote,
 .quote-attr {
-/*	background-color: var(--bg); */
 	border-left: 5px solid #D6D9E0;
 	padding: 0.75em 1.5em;
 	margin: 1em 0.5em;
@@ -477,38 +393,21 @@ h2#Footnotes, /* omg fix this */
 	vertical-align: top;
 }
 .content table th {
-/*	color: var(--text-strong); */
 	color: #16181d;
 }
 .content table th:not([align]) {
 	text-align: inherit;
 }
-/*.content table thead td, */
-/*.content table thead th { */
-/*	border-width: 0 0 2px; */
-/*	color: var(--text-strong); */
-/*} */
-/*.content table tbody tr:last-child td, */
-/*.content table twbody tr:last-child th { */
-/*	border-bottom-width: 0; */
-/*} */
 div.content {
 	overflow-wrap: anywhere;
 	word-break: break-word;
 	word-wrap: break-word;
 }
 
-/* Icon -------------------------------------------------------------------- */
+/* === Icon === */
 .icon {
-/*	align-items: center; */
-/*	display: inline-flex; */
-/*	flex-shrink: 0; */
-/*	justify-content: center; */
 	height: 1.5em;
 }
-/*.icon.is-small { */
-/*	height: 1em; */
-/*} */
 .icon-text {
 	align-items: flex-start;
 	color: inherit;
@@ -520,23 +419,17 @@ div.icon-text {
 	display: flex;
 }
 
-/* Table ------------------------------------------------------------------- */
+/* === Table === */
 .table td,
 .table th {
 	vertical-align: top;
 }
-/*.table tbody tr:last-child td, */
-/*.table tbody tr:last-child th { */
-/*	border-bottom-width: 0; */
-/*} */
 
-/* Tag --------------------------------------------------------------------- */
+/* === Tag === */
 .tag {
-	--tag-bg-l-delta: 0%;
 	align-items: center;
 	background-color: hsl(221, 14%, calc(94% + var(--tag-bg-l-delta)));
 	border-radius: 0.375em;
-/*	color: var(--text); */
 	color: #2c303a;
 	display: inline;
 	display: inline-flex;
@@ -551,24 +444,14 @@ div.icon-text {
 	top: -1px;
 	cursor: pointer;
 }
-/* i keep wanting to get rid of these but i feel like they make it easier to see what you're clicking and distinguish different kinds of links */
-a.tag:hover {
-	--tag-bg-l-delta: var(--hover-bg-l-delta);
-}
-a.tag:active {
-	--tag-bg-l-delta: var(--active-bg-l-delta);
-}
 
-/* Menu -------------------------------------------------------------------- */
+/* === Menu === */
 .menu {
-	--menu-item-bg-l-delta: 0%;
 	font-size: 1em;
 }
 .menu-list {
 	line-height: 1.25;
 }
-/* .menu-list a, */
-/* .menu-list button { */
 .menu-list > a,
 .menu-list li > a {
 	appearance: none;
@@ -578,7 +461,6 @@ a.tag:active {
 	border: none;
 	border-radius: 0.25em;
 	color: black;
-/*	color: var(--text); */
 	color: #2c303a;
 	display: block;
 	font-family: inherit;
@@ -587,12 +469,6 @@ a.tag:active {
 	padding: 0.5em 0.75em;
 	text-align: left;
 /*	width: 100%; */
-}
-.menu-list a:hover {
-	--menu-item-bg-l-delta:var(--hover-bg-l-delta)
-}
-.menu-list a:active {
-	--menu-item-bg-l-delta:var(--active-bg-l-delta)
 }
 /* fixes left-cascading filenames issue in Netscape */
 .menu-list li {
@@ -608,17 +484,14 @@ a.tag:active {
 /*	--menu-item-bg-l-delta:calc(var(--hover-bg-l-delta) * 0.6) */
 /* } */
 
-/* Message (shortcode contents) --------------------------------------------- */
+/* === Message (shortcode contents) === */
 .message {
 	--msg-h: 221;
 	--msg-s: 14%;
-/*	--msg-border-l: var(--border-l); */
 	--msg-border-l: 86%;
-/*	--msg-color-l: var(--text-l); */
 	--msg-color-l: 20%;
 	--msg-header-bg-l: 21%;
 	--msg-header-color-l: 69%;
-/*	border-radius: 0.375em; */
 	margin-bottom: 1em;
 }
 .message strong {
@@ -632,7 +505,6 @@ a.tag:active {
 	--msg-h: 348;
 	--msg-s: 100%;
 	--msg-border-l: 50%;
-/*	--msg-color-l: var(--loud-l); */
 	--msg-color-l: 40%;
 	--msg-header-bg-l: 70%;
 	--msg-header-color-l: 5%;
@@ -659,7 +531,7 @@ a.tag:active {
 	background-color: transparent;
 }
 
-/* Navbar ------------------------------------------------------------------ */
+/* === Navbar === */
 .navbar {
 	text-align: center;
 }
@@ -773,32 +645,15 @@ a.navbar-item.active:active {
 	flex-shrink: 1;
 /*	padding: 0.75em; */
 }
-/*.columns.is-mobile > .column.is-narrow { */
 .column.is-narrow {
 	flex: none;
 	width: unset;
 }
-/*.columns.is-mobile > .column.is-1 { */
-/*	flex: none; */
-/*	width: calc(8.3333333333% + var(--column-gap) / 2); */
-/*} */
 .columns {
-/*	margin-left: var(--column-gap); */
-/*	margin-right: var(--column-gap); */
-/*	margin-top: var(--column-gap); */
-/*	margin: -0.75em; */
 	margin-bottom: 0.5em;
-/*} */
-/*.columns.is-mobile { */
 	display: flex;
 	align-items: center;
 }
-/*.columns:last-child { */
-/*	margin-bottom: -0.75em; */
-/*} */
-/*.columns:not(:last-child) { */
-/*	margin-bottom: 0.75em; */
-/*} */
 .container {
 	margin: 0 auto;
 	position: relative;
@@ -810,51 +665,20 @@ a.navbar-item.active:active {
 /* ==========================================================================
 	 Utilities
 	 ========================================================================== */
-/*.has-text-grey { */
-/*	color: #69748C; */
-/*} */
-/*.is-clearfix:after { */
-/*	clear: both; */
-/*	content: " "; */
-/*	display: table; */
-/*} */
-/*.mb-5 { */
-/*	margin-bottom: 1.5em; */
-/*} */
-/*.px-3 { */
-/*	padding-left: 0.75em; */
-/*	padding-right: 0.75em; */
-/*} */
-/*.pb-5 { */
-/*	padding-bottom: 1.5em; */
-/*} */
-/*.is-size-7 { */
-/*	font-size: 0.75em; */
-/*} */
 .is-hidden {
 	display: none;
 }
 .is-block {
 	display: block;
 }
-/*.compat-hidden { */
-/*	display: inline; */
-/*	list-style: none; */
-/*} */
 .accel {
 	text-decoration: underline 2px;
 	text-decoration-skip-ink: none;
 }
-/* *:hover > .hover-button { */
-/* 	display: inline; */
-/* } */
 
 /* ==========================================================================
 	 View (article content)
 	 ========================================================================== */
-/* @view-transition { */
-/* 	navigation: auto; */
-/* } */
 .view {
 	counter-reset: h2;
 }
@@ -862,7 +686,6 @@ a.navbar-item.active:active {
 	display: block;
 	margin-right: auto;
 	margin-left: auto;
-/*	view-transition-name: banner-image; */
 }
 .view > p:first-of-type img:only-child {
 	border-radius: 0.5em;
@@ -1004,44 +827,6 @@ a.autolink.glossary {
 	margin-left: 0.4em;
 }
 
-/* Checkboxes */
-/*
-.view li:has(> input[type="checkbox"]) {
-	list-style: none;
-}
-.view input[type="checkbox"] {
-	appearance: none;
-	background-color: transparent;
-	margin: 0 0.3em 0 0;
-	font: inherit;
-	color: currentColor;
-	width: 1.3em;
-	height: 1.3em;
-	border: 0.15em solid currentColor;
-	border-radius: 0.15em;
-	transform: translateY(-0.075em);
-	display: inline-grid;
-	place-content: center;
-}
-.view input[type="checkbox"]:before {
-	content: "";
-	width: 0.65em;
-	height: 0.65em;
-	clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-	transform: scale(0);
-	transform-origin: bottom left;
-	transition: 120ms transform ease-in-out;
-	box-shadow: inset 1em 1em #888;
-	background-color: CanvasText;
-}
-.view input[type="checkbox"]:checked:before {
-	transform: scale(1);
-}
-.view input[type="checkbox"]:focus {
-	outline: medium solid currentColor;
-	outline-offset: 2px;
-}
-*/
 /* Fragment target highlighting */
 p:has(a:target),
 h1:target,
@@ -1051,13 +836,10 @@ h4:target,
 h5:target,
 h6:target,
 li:target {
-/*	background-color: hsl(221, 14%, calc(var(--bg-l) + var(--hover-bg-l-delta))); */
-/*	background-color: var(--bg); */
 	background-color: #EEEFF2;
 	background-clip: content-box;
 }
 a.footnote-ref:target {
-/*	color: var(--code); */
 	color: #cc0029;
 }
 
@@ -1068,7 +850,6 @@ a.footnote-ref:target {
 a.navbar-item,
 a.button,
 a.button.is-small {
-/* a.hover-button { */
 	text-decoration: none;
 	border: 2px solid;
 	border-color: #F0F0F0 #0B0B0B #0B0B0B #F0F0F0;
@@ -1079,20 +860,12 @@ a.button.is-small {
 }
 a.navbar-item:active,
 a.button:active,
-/* a.hover-button:active, */
 a.navbar-item.active {
 	border-color: #0B0B0B #F0F0F0 #F0F0F0 #0B0B0B;
 }
 a.navbar-item:visited {
-/* a.hover-button, */
-/* a.hover-button:visited { */
 	color: black;
 }
-/* a.hover-button { */
-/* 	font-style: normal; */
-/* 	padding: 0 5px 2px 5px; */
-/* 	font-weight: bold; */
-/* } */
 .menu-label {
 	background-color: purple;
 	padding: 2px 2em;
@@ -1134,12 +907,8 @@ a.navbar-item:visited {
 #table-of-contents-list ol a {
 	border: 2px solid;
 	border-color: #0B0B0B #F0F0F0 #F0F0F0 #0B0B0B;
-/*	color: var(--text); */
 	border-radius: 0;
 }
-/* #table-of-contents-list a { */
-/*	 color: var(--text); */
-/* } */
 #table-of-contents-list ol,
 #table-of-contents-list .menu-label {
 	margin-bottom: 0;
@@ -1151,37 +920,6 @@ a.navbar-item:visited {
 /* ==========================================================================
 	 Site Chrome (badge, footer, view-transitions)
 	 ========================================================================== */
-
-/* "dynamic" badge */
-/* static */
-/*body:has(h2:nth-of-type(1))	{ --badge: url(/public/badges/steal.gif); }
-body:has(h2:nth-of-type(2))	{ --badge: url(/public/badges/copyleft.gif); }
-body:has(h2:nth-of-type(3))	{ --badge: url(/public/badges/nano-88x31.gif); } */
-/* these don't look like the others and so don't work with the press effect */
-/*body:has(h2:nth-of-type(4))	{
-	--badge: url(/public/badges/invalid-html.gif);
-	--badge-press: none;
-}
-body:has(h2:nth-of-type(5))	{
-	--badge: url(/public/badges/invalid-css-red.gif);
-	--badge-press: none;
-}*/
-/* reset to re-enable press effect */
-/*body:has(h2:nth-of-type(6))	{
-	--badge: url(/public/badges/she-her.gif);
-	--badge-press: "";
-}
-body:has(h2:nth-of-type(7))	{ --badge: url(/public/badges/bgdc-ga-j.gif); }
-body:has(h2:nth-of-type(8))	{ --badge: url(/public/badges/bgdc-tr-j.gif); }
-body:has(h2:nth-of-type(9))	{ --badge: url(/public/badges/bgdc-bi-j.gif); }
-body:has(h2:nth-of-type(10)) { --badge: url(/public/badges/bgdc-gq-j.gif); }*/
-/* anim */
-/*body:has(h2:nth-of-type(11)) { --badge: url(/public/badges/fish.gif); }
-body:has(h2:nth-of-type(12)) { --badge: url(/public/badges/lain.gif); }
-body:has(h2:nth-of-type(13)) { --badge: url(/public/badges/gravity-wells.gif); }
-body:has(h2:nth-of-type(14)) { --badge: url(/public/badges/online.gif); }*/
-/* static */
-/*body:has(h2:nth-of-type(15)) { --badge: url(/public/badges/my-anarchy-now.gif); }*/
 #badge:has(img[src$="btmi.gif"]),
 #badge:has(img[src$="invalid-css-red.gif"]),
 #badge:has(img[src$="invalid-html.gif"]) {
@@ -1256,16 +994,9 @@ body:has(h2:nth-of-type(14)) { --badge: url(/public/badges/online.gif); }*/
 	display: block;
 	clear: both;
 	font-size: 0.75em;
-/*	font-weight: bold; */
 	color: #69748C;
 	padding: 0 1em;
 }
-/* #article { */
-/* 	view-transition-name: page-content; */
-/* } */
-/* .title { */
-/* 	view-transition-name: page-title; */
-/* } */
 
 /* === getting rid of variables === */
 /* --bg */
@@ -1323,15 +1054,10 @@ hr,
 .frac34:after	{ content: "\00BE"; }
 .frac78:after	{ content: "\215E"; }
 
-
-
 .typog + .is-hidden {
 	display: inline;
 	font-size: 0 !important;
 }
-
-
-
 
 /* ==========================================================================
 	 Code Highlighting (light: 'greenbar' adapted from dracula; dark: dracula)
@@ -1588,9 +1314,6 @@ pre.chroma {
 }
 
 @media screen and (max-width: 1023px) {
-/*	.navbar { */
-/*		display: block; */
-/*	} */
 	.navbar-menu {
 		flex-wrap: wrap;
 	}
@@ -1627,7 +1350,7 @@ pre.chroma {
 			local("VictorMono-MediumItalic"),
 			url(/public/font/VictorMono-MediumItalic.woff2) format("woff2");
 	}
-	/* --- fixes --- */
+	/* === fixes === */
 	/* background flickering - held press (eg, while scrolling) registers as active then hover */
 	/* needs !important because darkmode overrides are further down... */
 	:root {
@@ -1637,7 +1360,6 @@ pre.chroma {
 	/* with this fix it behaves like holding Lmouse then dragging away before release */
 	a.navbar-item:hover,
 	a.button:hover {
-/*	a.hover-button:hover { */
 		border-color: #0B0B0B #F0F0F0 #F0F0F0 #0B0B0B;
 	}
 	#badge:hover:after {
@@ -1671,9 +1393,6 @@ pre.chroma {
 	#badge {
 		display: inline-block;
 	}
-/*	.meta time { */
-/*		display: none; */
-/*	} */
 	.filename-right {
 		float: none;
 		display: inline;
@@ -1689,16 +1408,8 @@ pre.chroma {
 	 ========================================================================== */
 @media (prefers-color-scheme: dark) {
 	:root {
-/*		--link-l: 73%; */
-/*		--loud-l: 70%; */
-/*		--main-l: 0%; */
-/*		--bg-l: 14%; */
-/*		--border-l: 24%; */
-/*		--text-l: 82%; */
-/*		--text-strong-l: 93%; */
 		--hover-bg-l-delta: 7%;
 		--active-bg-l-delta: 10%;
-
 	}
 	.message {
 		--msg-color-l: 82%;
