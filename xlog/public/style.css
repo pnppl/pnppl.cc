@@ -7,19 +7,19 @@
 	--bg-l: 94%;
 	--border-l: 86%;
 	--text-l: 20%;
-	--text-strong-l: 10%;
+/*	--text-strong-l: 10%; */
 	--link-l: 58%;
-	--loud-l: 40%;
+/*	--loud-l: 40%; */
 	--hover-bg-l-delta: -6%;
 	--active-bg-l-delta: -10%;
 
 	/* Computed colors (depend on lightness values above) */
-	--main: hsl(221, 14%, var(--main-l));
+/*	--main: hsl(221, 14%, var(--main-l)); */
 /*	--bg: hsl(221, 14%, var(--bg-l)); */
 /*	--border: hsl(221, 14%, var(--border-l)); */
 	--text: hsl(221, 14%, var(--text-l));
-	--text-strong: hsl(221, 14%, var(--text-strong-l));
-	--code: hsl(348, 100%, var(--loud-l));
+/*	--text-strong: hsl(221, 14%, var(--text-strong-l)); */
+/*	--code: hsl(348, 100%, var(--loud-l)); */
 
 	/* Constants */
 /*	--navbar-height: 2.75em; */
@@ -51,8 +51,8 @@ input {
 	margin: 0;
 }
 html {
-/*	background-color: white; */
-	background-color: var(--main);
+	background-color: white;
+/*	background-color: var(--main); */
 	box-sizing: border-box;
 	font-size: 1em;
 /*	min-width: 300px; */
@@ -141,7 +141,8 @@ h6 {
 /* 	font-size: 100%; */
 /* } */
 strong {
-	color: var(--text-strong);
+/*	color: var(--text-strong); */
+	color: #16181d;
 	font-weight: bolder;
 }
 time {
@@ -149,7 +150,8 @@ time {
 }
 .title {
 	word-break: break-word;
-	color: var(--text-strong);
+/*	color: var(--text-strong); */
+	color: #16181d;
 	font-size: 150%;
 	font-weight: bold;
 	line-height: 1.125;
@@ -227,7 +229,8 @@ a strong {
 
 code {
 /*	background-color: var(--bg); */
-	color: var(--code);
+/*	color: var(--code); */
+	color: #cc0029;
 	counter-reset: lineNo;
 	font-size: 0.875em;
 	font-weight: normal;
@@ -259,9 +262,11 @@ pre code {
 	font-size: 1em;
 	padding: 0;
 }
+/*
 pre.indented {
 	all: inherit;
 }
+*/
 hr {
 /*	border-color: var(--bg); */
 	margin: 1.5em auto;
@@ -283,7 +288,8 @@ table th:not([align]) {
 	text-align: inherit;
 }
 table th {
-	color: var(--text-strong);
+/*	color: var(--text-strong); */
+	color: #16181d;
 }
 .table-of-contents summary::marker {
 	display: none;
@@ -408,7 +414,8 @@ h2#Footnotes, /* omg fix this */
 .content h4,
 .content h5,
 .content h6 {
-	color: var(--text-strong);
+/*	color: var(--text-strong); */
+	color: #16181d;
 	line-height: 1.125;
 	margin-bottom: 0.5em;
 }
@@ -467,7 +474,8 @@ h2#Footnotes, /* omg fix this */
 	vertical-align: top;
 }
 .content table th {
-	color: var(--text-strong);
+/*	color: var(--text-strong); */
+	color: #16181d;
 }
 .content table th:not([align]) {
 	text-align: inherit;
@@ -617,7 +625,8 @@ a.tag:active {
 	--msg-h: 348;
 	--msg-s: 100%;
 	--msg-border-l: 50%;
-	--msg-color-l: var(--loud-l);
+/*	--msg-color-l: var(--loud-l); */
+	--msg-color-l: 40%;
 	--msg-header-bg-l: 70%;
 	--msg-header-color-l: 5%;
 	font-weight: bold;
@@ -1041,7 +1050,8 @@ li:target {
 	background-clip: content-box;
 }
 a.footnote-ref:target {
-	color: var(--code);
+/*	color: var(--code); */
+	color: #cc0029;
 }
 
 /* ==========================================================================
@@ -1673,15 +1683,18 @@ pre.chroma {
 @media (prefers-color-scheme: dark) {
 	:root {
 		--link-l: 73%;
-		--loud-l: 70%;
+/*		--loud-l: 70%; */
 		--main-l: 0%;
 		--bg-l: 14%;
 		--border-l: 24%;
 		--text-l: 82%;
-		--text-strong-l: 93%;
+/*		--text-strong-l: 93%; */
 		--hover-bg-l-delta: 7%;
 		--active-bg-l-delta: 10%;
 
+	}
+	html {
+		background-color: black;
 	}
 	.table-of-contents li::marker {
 		color: black;
@@ -1731,6 +1744,30 @@ pre.chroma {
 	.content table th,
 	.menu-list li ul {
 		border-color: #353A46;
+	}
+
+	/* --text-strong */
+	strong,
+	.title,
+	table th,
+	.content table th,
+	.content h1,
+	.content h2,
+	.content h3,
+	.content h4,
+	.content h5,
+	.content h6 {
+		color: #ebecf0;
+	}
+
+	/* --code */
+	code,
+	a.footnote-ref:target {
+		color: #ff6685;
+	}
+
+	.is-danger .message-body {
+		--msg-color-l: 70%;
 	}
 
 	/* Dracula syntax theme */

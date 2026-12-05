@@ -103,7 +103,6 @@ todo:
 - refactor the templates. the whole point of them is not having to copy-paste, and yet...
 - should we merge All with Recent?
 - we should have an HTTP version of meander, there's a decent number now. and that can be my place for unilateral directory-ing, can link on insecure.club
-- might be able to automatically pare down the stylesheets even though i'm without ai -- site now has quite a lot of pages, so if i run the purgers on *everything* then just about everything that can get pruned should be
 - really need to work on note-taking script. need to be able to search filename and contents at the same time and i can't figure out how.
 
 
