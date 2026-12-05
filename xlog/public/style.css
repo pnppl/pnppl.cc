@@ -157,6 +157,21 @@ time {
 }
 
 /* === headings === */
+.content h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: #16181d;
+	line-height: 1.125;
+	margin-bottom: 0.5em;
+	border-bottom: 2px solid;
+	padding-bottom: 0.5em;
+	display: flex; /* for ^ button */
+	border-color: #EEEFF2;
+	background-clip: content-box;
+}
 h1,
 h2,
 h3 {
@@ -168,6 +183,27 @@ h5,
 h6 {
 	font-weight: bold;
 	font-size: 110%;
+}
+h1 {
+	counter-reset: h2;
+	counter-reset: h3;
+}
+h2 {
+	counter-reset: h3;
+}
+h3 {
+	counter-reset: h4;
+	margin-top: 1.5em;
+}
+.content h1:first-child,
+h2:first-child,
+h3:first-child {
+	margin-top: 0;
+}
+h2#Footnotes, /* omg fix this */
+.content h1,
+.content h2 {
+	margin-top: 1.75em;
 }
 .title {
 	word-break: break-word;
@@ -188,44 +224,6 @@ span.subtitle {
 }
 .content {
 	counter-reset: h2;
-}
-h2#Footnotes, /* omg fix this */
-.content h1,
-h2 {
-	margin-top: 1.75em;
-}
-h3 {
-	margin-top: 1.5em;
-}
-.content h1:first-child,
-h2:first-child,
-h3:first-child {
-	margin-top: 0;
-}
-.content h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	color: #16181d;
-	line-height: 1.125;
-	margin-bottom: 0.5em;
-	border-bottom: 2px solid;
-	padding-bottom: 0.5em;
-	display: flex; /* for ^ button */
-	border-color: #EEEFF2;
-	background-clip: content-box;
-}
-h1 {
-	counter-reset: h2;
-	counter-reset: h3;
-}
-h2 {
-	counter-reset: h3;
-}
-h3 {
-	counter-reset: h4;
 }
 a.head-sect,
 a.to-toc {
@@ -260,17 +258,11 @@ h4 .head-sect:after {
 
 
 /* === Elements === */
-/* definition list elements. definition term; definition... definition */
+/* definition list term */
 dt {
 	font-weight: bold;
 	font-size: 105%;
 }
-/*dt:after { */
-/*	content: ":"; */
-/*} */
-/* dd { */
-/* 	font-style: italic; */
-/* } */
 
 code {
 	color: #cc0029;
@@ -686,10 +678,17 @@ a.navbar-item.active:active {
 
 /* === links and targets === */
 a,
-#search a {
+center a,
+#search a,
+a.time,
+.link-text {
 	color: #2942ff;
 	cursor: pointer;
 	text-decoration: underline;
+}
+/* if i don't do this my annotations are stubbornly underlined */
+a {
+	text-decoration: none;
 }
 a:visited,
 .menu-list a:visited,
@@ -698,13 +697,6 @@ a:visited,
 }
 a strong {
 	color: currentColor;
-}
-/* if i don't do this my annotations are stubbornly underlined */
-a {
-	text-decoration: none;
-}
-a.time {
-	text-decoration: underline;
 }
 a.autolink {
 	text-decoration: underline dashed;
@@ -716,9 +708,6 @@ a.autolink:visited {
 a.autolink.glossary {
 	text-decoration-style: dotted;
 	cursor: help;
-}
-.link-text {
-	text-decoration: underline;
 }
 #article a:after {
 	/* This is only *supposed* to affect CJK... but it seems to fix the problem of annotations wrapping separately from links */
