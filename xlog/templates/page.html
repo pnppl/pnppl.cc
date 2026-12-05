@@ -6,7 +6,7 @@
 		<span class="icon-text">
 			<b>
 				{{- $t := .page.ModTime }}
-				<a href="https://git.gay/pnppl/pnppl.cc/commits/branch/main/site/txt/{{ printf "%s" .page.Name }}.md">
+				<a class="time" href="https://git.gay/pnppl/pnppl.cc/commits/branch/main/site/txt/{{ printf "%s" .page.Name }}.md">
 					<time datetime="{{ datetime $t }}">{{ printf "Modified: %04d-%02d-%02d @" $t.Year $t.Month $t.Day }}&nbsp;{{ printf "%02d:%02d:%02d (%s)"  $t.Hour $t.Minute $t.Second $t.Weekday }}</time>{{- noop -}}
 				</a>
 			</b>
@@ -21,7 +21,7 @@
 	</a>
 	{{- end -}}
 </div>
-<div class="view" id="article" role="article">
+<div id="article" role="article">
 	{{- with .page -}}
 		{{ widgets "before_view" . }}
 		{{ .Render }}
