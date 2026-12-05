@@ -5,7 +5,7 @@
 	/* Lightness values that change in dark mode */
 	--main-l: 100%;
 	--bg-l: 94%;
-	--border-l: 86%;
+/*	--border-l: 86%; */
 /*	--text-l: 20%; */
 /*	--text-strong-l: 10%; */
 /*	--link-l: 58%; */
@@ -612,7 +612,8 @@ a.tag:active {
 .message {
 	--msg-h: 221;
 	--msg-s: 14%;
-	--msg-border-l: var(--border-l);
+/*	--msg-border-l: var(--border-l); */
+	--msg-border-l: 86%;
 /*	--msg-color-l: var(--text-l); */
 	--msg-color-l: 20%;
 	--msg-header-bg-l: 21%;
@@ -1692,7 +1693,7 @@ pre.chroma {
 /*		--loud-l: 70%; */
 		--main-l: 0%;
 		--bg-l: 14%;
-		--border-l: 24%;
+/*		--border-l: 24%; */
 /*		--text-l: 82%; */
 /*		--text-strong-l: 93%; */
 		--hover-bg-l-delta: 7%;
@@ -1701,6 +1702,7 @@ pre.chroma {
 	}
 	.message {
 		--msg-color-l: 82%;
+		--msg-border-l: 24%;
 	}
 	.is-danger .message-body {
 		--msg-color-l: 70%;
