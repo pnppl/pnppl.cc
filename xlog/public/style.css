@@ -1,3 +1,8 @@
+/* ================================================================================
+ Page-Specific (sitemap, calendar, search, onebitday, 404, index) all moved inline
+ 404, index are built from md; others are extensions built from templates
+=================================================================================== */
+
 /* === Variables === */
 :root {
 	--hover-bg-l-delta: -6%;
@@ -57,6 +62,15 @@ html {
 *:after {
 	box-sizing: inherit;
 }
+body {
+	color: #2c303a;
+	font-size: 1em;
+	font-weight: 400;
+	line-height: 1.5;
+	padding: 0.75em 0;
+}
+
+/* === Table === */
 table {
 	border-collapse: collapse;
 	border-spacing: 0;
@@ -65,12 +79,27 @@ td,
 th {
 	padding: 0;
 }
-body {
-	color: #2c303a;
-	font-size: 1em;
-	font-weight: 400;
-	line-height: 1.5;
-	padding: 0.75em 0;
+table td,
+table th,
+.table td,
+.table th {
+	vertical-align: top;
+}
+table th,
+.content table th {
+	color: #16181d;
+}
+.content table td,
+.content table th {
+	border: 1px solid #D6D9E0;
+	border-width: 1px;
+	padding: 0.5em 0.75em;
+	vertical-align: top;
+}
+table td:not([align]),
+table th:not([align]),
+.content table th:not([align]) {
+	text-align: inherit;
 }
 
 /* === Typography === */
@@ -158,20 +187,6 @@ span.subtitle {
 :active {
 	outline-width: thin;
 }
-a,
-#search a {
-	color: #2942ff;
-	cursor: pointer;
-	text-decoration: underline;
-}
-a:visited,
-.menu-list a:visited,
-#search a:visited {
-	color: purple;
-}
-a strong {
-	color: currentColor;
-}
 
 code {
 	color: #cc0029;
@@ -209,6 +224,7 @@ pre code {
 hr {
 	margin: 1.5em auto;
 	width: 90%;
+	border-color: #EEEFF2;
 }
 img {
 	height: auto;
@@ -216,17 +232,6 @@ img {
 }
 input[type="checkbox"] {
 	vertical-align: baseline;
-}
-table td,
-table th {
-	vertical-align: top;
-}
-table td:not([align]),
-table th:not([align]) {
-	text-align: inherit;
-}
-table th {
-	color: #16181d;
 }
 .table-of-contents summary::marker {
 	display: none;
@@ -334,6 +339,7 @@ h2#Footnotes, /* omg fix this */
 	padding-bottom: 0.5em;
 	display: flex; /* for ^ button */
 	border-color: #EEEFF2;
+	background-clip: content-box;
 }
 .content h1 {
 	counter-reset: h2;
@@ -391,19 +397,6 @@ h2#Footnotes, /* omg fix this */
 .content sub {
 	font-size: 75%;
 }
-.content table td,
-.content table th {
-	border: 1px solid #D6D9E0;
-	border-width: 1px;
-	padding: 0.5em 0.75em;
-	vertical-align: top;
-}
-.content table th {
-	color: #16181d;
-}
-.content table th:not([align]) {
-	text-align: inherit;
-}
 div.content {
 	overflow-wrap: anywhere;
 	word-break: break-word;
@@ -423,12 +416,6 @@ div.content {
 }
 div.icon-text {
 	display: flex;
-}
-
-/* === Table === */
-.table td,
-.table th {
-	vertical-align: top;
 }
 
 /* === Tag === */
@@ -580,8 +567,8 @@ div.icon-text {
 }
 .navbar-li {
 	display: inline;
-	display: inline-block;
-	display: flex;
+	 display: inline-block;
+	  display: flex;
 	flex-grow: 1;
 }
 .navbar-end {
@@ -681,12 +668,26 @@ a.navbar-item.active:active {
 }
 
 /* === links and heading counters === */
+a,
+#search a {
+	color: #2942ff;
+	cursor: pointer;
+	text-decoration: underline;
+}
+a:visited,
+.menu-list a:visited,
+#search a:visited {
+	color: purple;
+}
+a strong {
+	color: currentColor;
+}
 a.head-sect,
 a.to-toc {
 	font-style: normal;
 	color: lightblue;
 	display: inline;
-	display: flex;
+	 display: flex;
 }
 a.to-toc {
 	margin-left: auto;
@@ -800,7 +801,6 @@ h5:target,
 h6:target,
 li:target {
 	background-color: #EEEFF2;
-/*	background-clip: content-box; */
 }
 a.footnote-ref:target {
 	color: #cc0029;
@@ -958,15 +958,6 @@ a.navbar-item:visited {
 	color: #69748C;
 	padding: 0 1em;
 }
-hr {
-	border-color: #EEEFF2;
-}
-
-/* ==========================================================================
-	 Page-Specific (sitemap, calendar, search, onebitday, 404, index) all moved inline
-	 404, index are built from md; others are extensions built from templates
-	 ========================================================================== */
-
 
 /* === Typographic Entities === */
 /* ugly hack on an ugly hack. this way the text is selectable */
