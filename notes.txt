@@ -3,7 +3,7 @@ https://vivivi.leprd.space/webmastery/pre-css-attributes/
 
 todo: 
 - css
-	- ! making the headings flexbox or whatever i did to unfuck it before totally broke it in firefox 4, looks like shit
+	- x making the headings flexbox or whatever i did to unfuck it before totally broke it in firefox 4, looks like shit
 	- nicer ul styling
 	- couldn't get the home icon to behave so I just hide it on mobile
 		- in offpunk `view full` it takes up an entire page <_>
