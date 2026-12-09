@@ -238,6 +238,8 @@ func (t addParents) Transform(doc *ast.Document, reader text.Reader, pc parser.C
 					Unique: unique.Make(strings.ToLower(parents[i])),
 				}
 				np.InsertAfter(np, n, parent)
+				space := ast.NewString([]byte(" "))
+				np.InsertAfter(np, n, space)
 			}
 		}
 
