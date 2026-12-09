@@ -1,0 +1,14 @@
+	<title>Fashware detected</title>
+</head>
+<body>
+	<h1><a href="http://brennan.w10.site/normalized-fascism-in-open-source-12-million-given-to-dhh/">Fashware</a> detected.</h1>
+	<p>It looks like you're using
+<!--#if expr="${HTTP_USER_AGENT} = /(i?)Ladybird/i" -->
+Ladybird. Ladybird bills itself as independent, but it's <a href="https://drewdevault.com/blog/Cloudflare-and-fascists/">bankrolled by powerful companies</a> and <a href="https://drewdevault.com/weird-guys/#kling">developed by a cryptofascist</a> using <a href="https://ladybird.org/posts/adopting-rust/">LLMs</a>.
+<!--#elif expr="${HTTP_USER_AGENT} = /(i?)Brave/" -->
+Brave. <a href="https://drewdevault.com/weird-guys/#eich">Brave funds whatever anti-LGBT causes its CEO wants, such as a group that harasses people to death.</a>
+<!--#endif -->
+	</p>
+	<h2>Please use a different browser.</h2>
+	<p>Options include <a href="https://librewolf.net/">LibreWolf</a>, <a href="https://ironfoxoss.org/">IronFox</a>, <a href="https://dillo-browser.org/">Dillo</a>, <a href="https://kristall.random-projects.net/">Kristall</a>, <a href="https://www.netsurf-browser.org/">NetSurf</a>, <a href="https://offpunk.net/">Offpunk</a>, and <a href="https://chawan.net/">Chawan</a>.</p>
+	<h2>If you're a fascist, log off.</h2>

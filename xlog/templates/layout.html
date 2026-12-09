@@ -6,6 +6,9 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="referrer" content="no-referrer">
 		<meta name="color-scheme" content="light dark">
+<!--#if expr="${HTTP_USER_AGENT} = /(?i)Ladybird|Brave/" -->
+<!--#include file="/fash.ssi" -->
+<!--#else -->
 		<meta name="theme-color" content="purple">
 		<link rel="icon" href="/public/favicon.ico">
 		<link rel="stylesheet" href="/public/style-min.css">
@@ -85,6 +88,7 @@
 	</div>
 </div>
 {{- scripts }}
+<!--#endif -->
 </body>
 </html>
 {{- end -}}
