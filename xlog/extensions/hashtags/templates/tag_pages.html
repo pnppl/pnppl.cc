@@ -7,12 +7,12 @@
 <li>
 	<a href="/{{.Name}}{{$page}}">
 		<span class="is-block">
-		{{ $props := properties . }}
-		{{ with $props.title }}
-			{{ .Value | decimal }}
-		{{ else }}
-			{{ base .Name | decimal }}
-		{{ end }}
+		{{- $props := properties . }}
+		{{- with $props.title }}
+			{{- .Value | decimal }}
+		{{- else }}
+			{{- base .Name | decimal }}
+		{{- end -}}
 <span class="filename-right">&nbsp;[{{ .Name }}]</span>
 <br>
 		</span>

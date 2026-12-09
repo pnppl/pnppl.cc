@@ -15,17 +15,19 @@ import (
 
 	. "github.com/emad-elsaid/xlog"
 	"github.com/emad-elsaid/xlog/extensions/shortcode"
-//	"github.com/emad-elsaid/xlog/markdown/ast"
+	"github.com/emad-elsaid/xlog/markdown/ast"
 	"github.com/emad-elsaid/xlog/markdown/parser"
 	"github.com/emad-elsaid/xlog/markdown/renderer"
-//	"github.com/emad-elsaid/xlog/markdown/text"
+	"github.com/emad-elsaid/xlog/markdown/text"
 	"github.com/emad-elsaid/xlog/markdown/util"
+	"git.sr.ht/~timetoplatypus/recfile"
 )
 
 //go:embed templates
 var templates embed.FS
 
 var h Hashtags
+var tagsfile recfile.Database
 
 func init() {
 	h = Hashtags{
@@ -58,7 +60,10 @@ func (h *Hashtags) Init() {
 		util.Prioritized(&Hashtag{}, 0),
 	))
 	MarkdownConverter().Parser().AddOptions(parser.WithInlineParsers(
-		util.Prioritized(&Hashtag{}, 999),
+		util.Prioritized(&Hashtag{}, 998),
+	))
+	MarkdownConverter().Parser().AddOptions(parser.WithASTTransformers(
+		util.Prioritized(addParents{}, 999),
 	))
 	GemtextConverter().Renderer().AddOptions(renderer.WithNodeRenderers(
 		util.Prioritized(&HashtagGemtext{}, 0),
@@ -202,6 +207,45 @@ func (h *Hashtags) hashtagPagesGrid(hashtag Markdown) template.HTML {
 	return template.HTML(output)
 }
 */
+
+type addParents struct{}
+
+func (t addParents) Transform(doc *ast.Document, reader text.Reader, pc parser.Context) {
+	if len(tagsfile.RecordSets) == 0 {
+		tagsfile = LoadRecfile("tags")
+	}
+
+	ast.Walk(doc, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+		if !entering {
+			return ast.WalkContinue, nil
+		}
+
+		for c := node.FirstChild(); c != nil; c = c.NextSibling() {
+			n, ok := c.(*Hashtag)
+			if !ok {
+				continue
+			}
+
+			parents, err := GetFromRec("Hashtag", "tag", "#" + string(n.Value), "implies", tagsfile)
+			if err != nil || len(parents) <= 0 {
+				continue
+			}
+
+			np := n.Parent()
+			for i := range(parents) {
+				parent := &Hashtag{
+					Value: []byte(parents[i]),
+					Unique: unique.Make(strings.ToLower(parents[i])),
+				}
+				np.InsertAfter(np, n, parent)
+			}
+		}
+
+		return ast.WalkContinue, nil
+	})
+}
+
+
 func links(Page) []Command {
 	return []Command{link{}}
 }

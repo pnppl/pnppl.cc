@@ -1,5 +1,5 @@
 # Émile Reynaud's Praxinoscope Tarot
-#project #visual-art #tarot
+#project #tarot
 
 ## [[Émile Reynaud's Praxinoscope Tarot|../img/tarot/emile-reynaud-praxinoscope/!erp-tarot.zip]] (3.5M)
 

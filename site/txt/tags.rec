@@ -1,121 +1,120 @@
 %rec: Hashtag
 %doc: Hashtag.
-%allowed: tag desc parent child
+%allowed: tag desc implies
 %mandatory: tag
 %unique: tag desc
 %singular: tag
 %singular: desc
 %key: tag
 %sort: tag
-%type: tag,desc,parent,child line
+%type: tag,desc,implies line
 
-#tag: anime
-#desc: About Japanese-style cartoons.
-#parent: film-tv
+tag: #anime
+desc: About Japanese-style cartoons; implies manga when combined with #comics.
 
-tag: club
+tag: #club
 desc: Website clubs.
-parent: meta
 
-tag: code
+tag: #code
 desc: Contains computer code.
-parent: tech
+implies: tech
 
-tag: collection
+tag: #collection
 desc: Real-life piles of junk.
-parent: personal
+implies: personal
 
-tag: comic
+tag: #comic
 desc: Comics I drew.
-parent: visual-art
+implies: visual-art
 
-tag: comics
+tag: #comics
 desc: About comics other people drew.
+implies: lit
 
-tag: essay
+tag: #essay
 desc: Long and/or self-serious and/or persuasive.
 
-tag: fav
+tag: #fav
 desc: My best stuff, according to me.
 
-tag: fiction
+tag: #fiction
 desc: Fiction I wrote.
 
-tag: film
-parent: film-tv
+tag: #film
+implies: film-tv
 
-tag: fish
+tag: #fish
 desc: The shell, not the animal.
-parent: tech
+implies: tech
 
-tag: hw
+tag: #hw
 desc: Hardware.
-parent: tech
+implies: tech
 
-tag: journal
-parent: personal
+tag: #journal
+implies: personal
 
-tag: lit
+tag: #lit
 desc: About literature other people wrote.
 
-tag: manga
+tag: #manga
 desc: About Japanese-style comic books.
-parent: comics
+implies: comics
 
-tag: meta
+tag: #meta
 desc: Site navigation and posts about the site.
 
-tag: film-tv
-desc: About film & TV.
+tag: #film-tv
+desc: Umbrella tag for film and TV.
 
-tag: music
+tag: #music
 desc: About music other people recorded.
 
-tag: palm
+tag: #palm
 desc: Palm OS.
-parent: tech
+implies: tech
 
-tag: phil
+tag: #phil
 desc: Philosophy.
 
-tag: photo
+tag: #photo
 desc: Photos I took.
-parent: visual-art
+implies: visual-art
 
-tag: pixel-art
+tag: #pixel-art
 desc: Pixel art I made.
-parent: visual-art
+implies: visual-art
 
-tag: poem
+tag: #poem
 desc: Poems I wrote.
 
-tag: recipe
+tag: #recipe
 desc: All #vegan.
-parent: vegan
+implies: vegan
 
-tag: review
+tag: #review
 desc: Not necessarily actual reviews so much as collected notes and thoughts and reflection on my personal experience, but I try to reserve it for when I make some assessment of quality.
 
-tag: sf
+tag: #sf
 desc: Science fiction.
 
-tag: shrine
+tag: #shrine
 desc: Digital monuments to things I love.
 
-tag: soop
+tag: #soop
 desc: Infrequent meta posts about what's oop with the site.
-parent: meta
+implies: meta
 
-tag: text-art
+tag: #text-art
 desc: Contains text art.
-parent: visual-art
+implies: visual-art
 
-tag: tv
+tag: #tv
 desc: Television.
-parent: film-tv
+implies: film-tv
 
-tag: vegan
+tag: #vegan
 desc: This tag excludes most [[recipe|##recipe]]s because they're all vegan anyway.
 
-tag: visual-art
-desc: [[Comic|##comic]]s, [[photo|##photo]]s, #pixel-art, and #text-art that I made.
+tag: #visual-art
+desc: Umbrella tag for [[comic|##comic]]s, [[photo|##photo]]s, #pixel-art, and #text-art that I made.

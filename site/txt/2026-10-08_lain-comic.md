@@ -1,5 +1,5 @@
 # Cyborg Life
-#comic #visual-art
+#comic
 
 ![[I have many machines / a machine that makes me sad (phone)|../img/comics/lain/lain1.gif]]
 

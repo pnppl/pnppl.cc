@@ -31,12 +31,6 @@ func properties(p xlog.Page) []xlog.Property {
 				NameVal: "tags",
 				Val:	tags,
 			})
-			/*
-			props = append(props, Prop{
-				NameVal: "related",
-				Val:     h.RelatedPages(p),
-			})
-			*/
 	}
 	return props
 }

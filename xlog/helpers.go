@@ -370,8 +370,7 @@ func tagDesc(tag string) string {
 	if len(tags.RecordSets) == 0 {
 		tags = LoadRecfile("tags")
 	}
-	tagClean := strings.Replace(tag, "#", "", 1)
-	desc, err := GetFromRec("Hashtag", "tag", tagClean, "desc", tags)
+	desc, err := GetFromRec("Hashtag", "tag", "#" + tag, "desc", tags)
 	if err == nil && len(desc) > 0 {
 		return lilWl(lilTag(desc[0]))
 	}
