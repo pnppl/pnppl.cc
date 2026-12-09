@@ -90,7 +90,6 @@ desc: Poems I wrote.
 
 tag: #recipe
 desc: All #vegan.
-implies: vegan
 
 tag: #review
 desc: Not necessarily actual reviews so much as collected notes and thoughts and reflection on my personal experience, but I try to reserve it for when I make some assessment of quality.
