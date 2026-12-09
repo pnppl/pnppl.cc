@@ -44,7 +44,7 @@ func (s *strikethroughParser) Trigger() []byte {
 }
 
 func (s *strikethroughParser) Parse(parent gast.Node, block text.Reader, pc parser.Context) gast.Node {
-	before := block.PrecendingCharacter()
+	before := block.PrecedingCharacter()
 	line, segment := block.PeekLine()
 	node := parser.ScanDelimiter(line, before, 1, defaultStrikethroughDelimiterProcessor)
 	if node == nil || node.OriginalLength > 2 || before == '~' {

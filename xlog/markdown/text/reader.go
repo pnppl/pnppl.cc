@@ -30,8 +30,8 @@ type Reader interface {
 	// PeekLine returns the current line without advancing the internal pointer.
 	PeekLine() ([]byte, Segment)
 
-	// PrecendingCharacter returns a character just before current internal pointer.
-	PrecendingCharacter() rune
+	// PrecedingCharacter returns a character just before current internal pointer.
+	PrecedingCharacter() rune
 
 	// Value returns a value of the given segment.
 	Value(Segment) []byte
@@ -179,7 +179,7 @@ func (r *reader) LineOffset() int {
 	return r.lineOffset
 }
 
-func (r *reader) PrecendingCharacter() rune {
+func (r *reader) PrecedingCharacter() rune {
 	if r.pos.Start <= 0 {
 		if r.pos.Padding != 0 {
 			return rune(' ')
@@ -389,7 +389,7 @@ func (r *blockReader) ReadRune() (rune, int, error) {
 	return readRuneReader(r)
 }
 
-func (r *blockReader) PrecendingCharacter() rune {
+func (r *blockReader) PrecedingCharacter() rune {
 	if r.pos.Padding != 0 {
 		return rune(' ')
 	}

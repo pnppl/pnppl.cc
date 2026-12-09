@@ -37,7 +37,7 @@ func (s *emphasisParser) Trigger() []byte {
 }
 
 func (s *emphasisParser) Parse(parent ast.Node, block text.Reader, pc Context) ast.Node {
-	before := block.PrecendingCharacter()
+	before := block.PrecedingCharacter()
 	line, segment := block.PeekLine()
 	node := ScanDelimiter(line, before, 1, defaultEmphasisDelimiterProcessor)
 	if node == nil {
