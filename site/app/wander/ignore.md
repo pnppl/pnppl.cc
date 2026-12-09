@@ -15,6 +15,7 @@ https://*.yudkowsky.net/
 https://medium.com/
 https://*.substack.com/
 https://twitch.tv/
+https://*.youtube.com/
 
 ## Blocked by HTTP headers, etc.
 ### the best site in the universe
@@ -64,5 +65,6 @@ https://*.heyhomepage.com/wander/
 https://joshing.you/wander/
 ### AI
 https://draug.dev/wander/
+https://julio.sh/wander/
 ### non-English
 https://eliojaillet.ch/wander/
