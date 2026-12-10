@@ -940,6 +940,10 @@ a.navbar-item:visited {
 	color: #69748C;
 	padding: 0 1em;
 }
+/* center our cards of the now... i could have sworn single images alone used to be auto centered, investigate */
+p:has(img[src$="modern-witch.gif"]) {
+	text-align: center;
+}
 
 /* === Typographic Entities === */
 /* ugly hack on an ugly hack. this way the text is selectable */
