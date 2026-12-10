@@ -695,8 +695,10 @@ a {
 	text-decoration: none;
 }
 a:visited,
+center a:visited,
 .menu-list a:visited,
-#search a:visited {
+#search a:visited,
+:visited .link-text {
 	color: purple;
 }
 a strong {
