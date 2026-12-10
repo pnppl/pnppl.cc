@@ -54,11 +54,13 @@ var helpers = template.FuncMap{
 	"noop":           noop,
 	"tagId":          tagId,
 	"tagDesc":        tagDesc,
+	"strip":          strip,
 	"lilWl":          lilWl,
 	"lilTag":         lilTag,
 	"wday":           wday,
 	"randomBadge":    randomBadge,
 	"decimal":        decimal,
+	"lower":          lower,
 }
 
 var ErrHelperRegistered = errors.New("Helper already registered")
@@ -370,11 +372,19 @@ func tagDesc(tag string) string {
 	if len(tags.RecordSets) == 0 {
 		tags = LoadRecfile("tags")
 	}
-	desc, err := GetFromRec("Hashtag", "tag", "#" + tag, "desc", tags)
+	desc, err := GetFromRec("Hashtag", "tag", "#" + strings.TrimPrefix(tag, "#"), "desc", tags)
 	if err == nil && len(desc) > 0 {
 		return lilWl(lilTag(desc[0]))
 	}
 	return ""
+}
+
+// there doesn't seem to be any way to easily convert to plaintext so fuck it regex
+func strip(desc string) string {
+	// delete <...>
+	desc = strings.ReplaceAll(desc, `/[<][^>]+[>]/`, "")
+	// delete [[...]]
+	return strings.ReplaceAll(desc, `/!?(\[\[)([^]]+)(\]\])/`, "")
 }
 
 // lil wikilink parser/renderer
@@ -519,4 +529,8 @@ func randomBadge() template.HTML {
 // decimal-encoded character entities
 func decimal(in string) template.HTML {
 	return template.HTML(DecimalEscape(in))
+}
+
+func lower(in string) string {
+	return strings.ToLower(in)
 }

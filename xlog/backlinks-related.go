@@ -286,7 +286,7 @@ func renderHashtagGeneric(writer util.BufWriter, source []byte, n ast.Node, ente
 	tag := n.(*Hashtag)
 	switch format {
 		case "html":
-			fmt.Fprintf(writer, `<a href="/+/tag/%s" class="tag" id="tag-%s" name="tag-%s" data-pagefind-meta="tag-%s:%s" data-pagefind-filter="hashtag:%s">#%s</a>`, tag.Value, tag.Value, tag.Value, tag.Value, tag.Value, tag.Value, tag.Value)
+			fmt.Fprintf(writer, `<a href="/+/tag/%s" class="tag" id="tag-%s" name="tag-%s" data-pagefind-meta="tag-%s:%s" data-pagefind-filter="hashtag:%s" title="%s">#%s</a>`, tag.Value, tag.Value, tag.Value, tag.Value, tag.Value, tag.Value, strip(tagDesc(string(tag.Value))), tag.Value)
 		case "gemtext":
 			fmt.Fprintf(writer, `%s=> /+/tag/%s #%s`, "\n", tag.Value, tag.Value)
 	}
