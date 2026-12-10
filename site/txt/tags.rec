@@ -17,19 +17,19 @@ desc: Website clubs.
 
 tag: #code
 desc: Contains computer code.
-implies: tech
+implies: #tech
 
 tag: #collection
 desc: Real-life piles of junk.
-implies: personal
+implies: #personal
 
 tag: #comic
 desc: Comics I drew.
-implies: visual-art
+implies: #visual-art
 
 tag: #comics
 desc: About comics other people drew.
-implies: lit
+implies: #lit
 
 tag: #essay
 desc: Long and/or self-serious and/or persuasive.
@@ -41,25 +41,25 @@ tag: #fiction
 desc: Fiction I wrote.
 
 tag: #film
-implies: film-tv
+implies: #film-tv
 
 tag: #fish
 desc: The shell, not the animal.
-implies: tech
+implies: #tech
 
 tag: #hw
 desc: Hardware.
-implies: tech
+implies: #tech
 
 tag: #journal
-implies: personal
+implies: #personal
 
 tag: #lit
 desc: About literature other people wrote.
 
 tag: #manga
 desc: About Japanese-style comic books.
-implies: comics
+implies: #comics
 
 tag: #meta
 desc: Site navigation and posts about the site.
@@ -72,18 +72,18 @@ desc: About music other people recorded.
 
 tag: #palm
 desc: Palm OS.
-implies: tech
+implies: #tech
 
 tag: #phil
 desc: Philosophy.
 
 tag: #photo
 desc: Photos I took.
-implies: visual-art
+implies: #visual-art
 
 tag: #pixel-art
 desc: Pixel art I made.
-implies: visual-art
+implies: #visual-art
 
 tag: #poem
 desc: Poems I wrote.
@@ -102,15 +102,15 @@ desc: Digital monuments to things I love.
 
 tag: #soop
 desc: Infrequent meta posts about what's oop with the site.
-implies: meta
+implies: #meta
 
 tag: #text-art
 desc: Contains text art.
-implies: visual-art
+implies: #visual-art
 
 tag: #tv
 desc: Television.
-implies: film-tv
+implies: #film-tv
 
 tag: #vegan
 desc: This tag excludes most [[recipe|##recipe]]s because they're all vegan anyway.

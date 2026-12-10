@@ -18,7 +18,7 @@ todo:
 	- width media queries are based on my shitty laptop resolution of 768 pixels... but that's the height, not width... wtf
 		- seems like it works ok but uh. should be changed to something more normal. 640, 800, 1024...
 	- too wide on tablet, it acts like a big phone (TOC not on side)
-	- i have rules that start with both .content and .view, probably can eliminate one
+	- x i have rules that start with both .content and .view, probably can eliminate one
 - make tags by links to posts prettier. maybe swap tags and filename?
 - get rid of shell postprocessing
 	- x finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
@@ -82,7 +82,7 @@ todo:
 		- can also maintain list of custom additions (and/or blocks)
 		- this way we have easy deltas when a site is added and can do a clean full rebuild without fiddling
 - maybe should add DTD whateverthefuck
-- blockquotes and their attributions are shit, why are we putting the source inside the block
+- x blockquotes and their attributions are shit, why are we putting the source inside the block
 	- could modify the parser and renderer so that when a line immediately following a quote begins with emdash, it becomes the value of the cite attribute and is rendered separately
 		- these are currently consumed by the blockquote parser, whether the line begins > or not, when there's no intervening linebreak
 			- hence why i ended up with the ugly habit of just putting them fully inside the block

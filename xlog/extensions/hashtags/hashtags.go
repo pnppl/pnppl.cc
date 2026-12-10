@@ -233,9 +233,10 @@ func (t addParents) Transform(doc *ast.Document, reader text.Reader, pc parser.C
 
 			np := n.Parent()
 			for i := range(parents) {
+				clean := strings.ToLower(strings.Replace(parents[i], "#", "", 1))
 				parent := &Hashtag{
-					Value: []byte(parents[i]),
-					Unique: unique.Make(strings.ToLower(parents[i])),
+					Value: []byte(clean),
+					Unique: unique.Make(clean),
 				}
 				np.InsertAfter(np, n, parent)
 				space := ast.NewString([]byte(" "))
