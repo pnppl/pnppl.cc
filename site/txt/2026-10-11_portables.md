@@ -1,5 +1,5 @@
 # Portable Computers
-#collection #hw #tech #list
+#collection #tech #list
 
 This is just an inventory right now. Excludes modern phones, tablets, and laptops (~2010+) as well as game consoles, e-readers, mp3 players, synthesizers...
 

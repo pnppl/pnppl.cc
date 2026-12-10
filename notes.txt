@@ -105,6 +105,7 @@ todo:
 - should we merge All with Recent?
 - we should have an HTTP version of meander, there's a decent number now. and that can be my place for unilateral directory-ing, can link on insecure.club
 - really need to work on note-taking script. need to be able to search filename and contents at the same time and i can't figure out how.
+- tag nesting solution can make duplicates... need to de-dupe or redo... ugh
 
 
 low priority/done:

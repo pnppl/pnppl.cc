@@ -9,8 +9,8 @@
 %sort: tag
 %type: tag,desc,implies line
 
-tag: #anime
-desc: About Japanese-style cartoons; implies manga when combined with #comics.
+#tag: #anime
+#desc: About Japanese-style cartoons; implies manga when combined with #comics.
 
 tag: #club
 desc: Website clubs.
@@ -58,7 +58,7 @@ tag: #lit
 desc: About literature other people wrote.
 
 tag: #manga
-desc: About Japanese-style comic books.
+#desc: About Japanese-style comic books.
 implies: #comics
 
 tag: #meta
