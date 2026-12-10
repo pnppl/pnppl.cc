@@ -54,6 +54,7 @@ var helpers = template.FuncMap{
 	"noop":           noop,
 	"tagId":          tagId,
 	"tagDesc":        tagDesc,
+	"titleDesc":      titleDesc,
 	"strip":          strip,
 	"lilWl":          lilWl,
 	"lilTag":         lilTag,
@@ -377,6 +378,14 @@ func tagDesc(tag string) string {
 		return lilWl(lilTag(desc[0]))
 	}
 	return ""
+}
+func titleDesc(tag string) template.HTMLAttr {
+	desc := strip(tagDesc(lower(tag)))
+	result := ""
+	if len(desc) > 0 {
+		result = ` title="` + desc + `"`
+	}
+	return template.HTMLAttr(result)
 }
 
 // there doesn't seem to be any way to easily convert to plaintext so fuck it regex

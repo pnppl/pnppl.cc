@@ -32,7 +32,7 @@
 					<time datetime="{{ datetime $t }}">{{ printf "mod. %04d-%02d-%02d @" $t.Year $t.Month $t.Day }}&nbsp;{{ printf "%02d:%02d (%s)" $t.Hour $t.Minute $day }}</time>
 					<span class="is-hidden"> ~ </span>
 					<span class="filename-right">
-						{{- range $v := $props.tags.Val }}<a class="tag" href="/+/tag/{{ $v }}" title="{{ lower $v | tagDesc | strip | raw }}">#{{ $v }}</a> {{ end -}}
+						{{- range $v := $props.tags.Val }}<a class="tag" href="/+/tag/{{ $v }}"{{ titleDesc $v }}>#{{ $v }}</a> {{ end -}}
 					</span>
 				</div>
 			</li>
