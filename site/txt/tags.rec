@@ -11,17 +11,18 @@
 
 #tag: #anime
 #desc: About Japanese-style cartoons; implies manga when combined with #comics.
+#implies: #tv
 
 tag: #club
 desc: Website clubs.
 
 tag: #code
 desc: Contains computer code.
-implies: #tech
+#implies: #tech
 
 tag: #collection
 desc: Real-life piles of junk.
-implies: #personal
+#implies: #personal
 
 tag: #comic
 desc: Comics I drew.
@@ -29,7 +30,7 @@ implies: #visual-art
 
 tag: #comics
 desc: About comics other people drew.
-implies: #lit
+#implies: #lit
 
 tag: #essay
 desc: Long and/or self-serious and/or persuasive.
@@ -41,18 +42,18 @@ tag: #fiction
 desc: Fiction I wrote.
 
 tag: #film
-implies: #film-tv
+#implies: #film-tv
 
 tag: #fish
 desc: The shell, not the animal.
-implies: #tech
+#implies: #tech
 
 tag: #hw
 desc: Hardware.
-implies: #tech
+#implies: #tech
 
 tag: #journal
-implies: #personal
+#implies: #personal
 
 tag: #lit
 desc: About literature other people wrote.
@@ -64,15 +65,15 @@ implies: #comics
 tag: #meta
 desc: Site navigation and posts about the site.
 
-tag: #film-tv
-desc: Umbrella tag for film and TV.
+#tag: #film-tv
+#desc: Umbrella tag for film and TV.
 
 tag: #music
 desc: About music other people recorded.
 
 tag: #palm
 desc: Palm OS.
-implies: #tech
+#implies: #tech
 
 tag: #phil
 desc: Philosophy.
@@ -110,7 +111,7 @@ implies: #visual-art
 
 tag: #tv
 desc: Television.
-implies: #film-tv
+#implies: #film-tv
 
 tag: #vegan
 desc: This tag excludes most [[recipe|##recipe]]s because they're all vegan anyway.
