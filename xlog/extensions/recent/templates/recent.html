@@ -1,9 +1,9 @@
 {{- template "header" . }}
 <center>
 {{ if .ctime -}}
-[ <a href="..">Modified</a> | <b>Created</b> ]
+[&nbsp;<a href="..">Modified</a> | <b>Created</b>&nbsp;]
 {{- else -}}
-[ <b>Modified</b> | <a href="created">Created</a> ]
+[&nbsp;<b>Modified</b> | <a href="created">Created</a>&nbsp;]
 {{- end }}
 </center>
 {{- template "recent_pages" .pages }}

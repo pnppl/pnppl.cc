@@ -1380,6 +1380,10 @@ div.navbar {
 	#email:after {
 		content: "mail...";
 	}
+	.meta,
+	.menu-list li > a {
+		padding: 0.25em;
+	}
 }
 
 /* === Dark Mode === */

@@ -4,11 +4,11 @@
 {{ if .filesort -}}
 		<b><a href="../../../slashpages">Slashpages</a> &#183; <a href="../../../sitemap">Sitemap</a></b>
 	</p>
-	[ <a href="..">Title</a> | <b>Filename</b> ]
+	[&nbsp;<a href="..">Title</a> | <b>Filename</b>&nbsp;]
 {{- else -}}
 		<b><a href="../../slashpages">Slashpages</a> &#183; <a href="../../sitemap">Sitemap</a></b>
 	</p>
-	[ <b>Title</b> | <a href="filename">Filename</a> ]
+	[&nbsp;<b>Title</b> | <a href="filename">Filename</a>&nbsp;]
 {{- end }}
 </center>
 {{- template "recent_pages" .pages }}
