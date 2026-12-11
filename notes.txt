@@ -3,7 +3,6 @@ https://vivivi.leprd.space/webmastery/pre-css-attributes/
 
 todo: 
 - css
-	- x making the headings flexbox or whatever i did to unfuck it before totally broke it in firefox 4, looks like shit
 	- nicer ul styling
 	- couldn't get the home icon to behave so I just hide it on mobile
 		- in offpunk `view full` it takes up an entire page <_>
@@ -18,10 +17,9 @@ todo:
 	- width media queries are based on my shitty laptop resolution of 768 pixels... but that's the height, not width... wtf
 		- seems like it works ok but uh. should be changed to something more normal. 640, 800, 1024...
 	- too wide on tablet, it acts like a big phone (TOC not on side)
-	- x i have rules that start with both .content and .view, probably can eliminate one
 - make tags by links to posts prettier. maybe swap tags and filename?
 - get rid of shell postprocessing
-	- x finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
+	- ✓ finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
 		- solved in xlog. thought i was doing ok but i just slowed it way the fuck down again
 			- mostly dealt with this. moved meat of related and backlinks into xlog/backlinks-related.go and added them to xlog.Page - the properties i was adding are just functions, they didn't actually save anything. still probably reparses more than necessary and a little slow but way better
 	- sitemap, epub, and html.fish do not count as postprocessing v_v
@@ -45,9 +43,10 @@ todo:
 			- photos extension
 			- build/deploy scripts
 			- ......? prob a million things i haven't thought of where i made some assumption about a path. autolink_pages?
-	- decided to change all my protocol-relative links to http
-		- browsers/sites that support https should auto-promote and very little is accessible on any other protocol
-		- now offpunk works properly on links in gmi documents
+- decided to change all my protocol-relative links to http
+	- browsers/sites that support https should auto-promote and very little is accessible on any other protocol
+	- now offpunk works properly on links in gmi documents
+	- switched back to prot-rel for prairieland dl links, seems more sensitive and people will be more nervous about warnings. cross-domain is so inconvenient
 - ! syncing, metadata, and mobile fuckery
 	- git does not store any metadata
 		- using git stash. we stash our changes, pull the repo and apply saved metadata, then pop changes, save new metadata, and commit that
@@ -67,7 +66,6 @@ todo:
 		- this still doesn't really work for eg mosaic, offpunk. i guess it's relatively rare so maybe just find-replace \t -> 4x nbsp
 			- maybe a preprocessor would help. the bare md files will still be fucked though
 	- apparently this also means i can't start a list indented. goddammit
-- ! hashtag sorting is odd, look into that
 - ! stop dicking around with the software and post your shit up there
 	- put more fiction up
 	- dig up your hdd and put some glitch art up
@@ -82,7 +80,7 @@ todo:
 		- can also maintain list of custom additions (and/or blocks)
 		- this way we have easy deltas when a site is added and can do a clean full rebuild without fiddling
 - maybe should add DTD whateverthefuck
-- x blockquotes and their attributions are shit, why are we putting the source inside the block
+- ✓ blockquotes and their attributions are shit, why are we putting the source inside the block
 	- could modify the parser and renderer so that when a line immediately following a quote begins with emdash, it becomes the value of the cite attribute and is rendered separately
 		- these are currently consumed by the blockquote parser, whether the line begins > or not, when there's no intervening linebreak
 			- hence why i ended up with the ugly habit of just putting them fully inside the block
@@ -94,96 +92,19 @@ todo:
 - language of codeblocks specified like ```lang affects highlighting but fails to make it to html
 	- started debugging and didn't get far. n.Language(source) in the md highlight module is always nil
 	- need to fix so i can use ```ascii or ```art or something and make a css class to prettify text art
-- x sort See Also by number of tags in common
-	- got this done and truncated related to 5 entries
-	- sort: (tags in common -> alpha) -> modtime -> alpha
-		- ie: most relevant is first, least relevant are sorted by modtime, and any ties are broken by title sort
-	- i was just removing all of the least relevant and alpha sorting but this meant that:
-		- single tag posts always surfaced posts starting with A
-		- a post with two tags had fewer matches than one with a single tag
 - refactor the templates. the whole point of them is not having to copy-paste, and yet...
 - should we merge All with Recent?
-- we should have an HTTP version of meander, there's a decent number now. and that can be my place for unilateral directory-ing, can link on insecure.club
 - really need to work on note-taking script. need to be able to search filename and contents at the same time and i can't figure out how.
-- tag nesting solution can make duplicates... need to de-dupe or redo...
 - getting some normalized name fails for mentions when i run xlog as a server, dynamic page issue, seems ok on full build. probably need to write 'mutex' somewhere
 
+
 low priority/done:
-- mosaic compat
-	- in html 2.0 you can't navigate to an element by id, you have to have <a name="id">
-	- why did <center> stop working?
-		- i guess i dreamed that it supported it, it apparently never did
-- setext (underlined) headings don't seem to work. did i turn them off somehow? anyway, they suck
 - can't put a tab in the middle of the line or it hangs
-- x aliasing for mentions
-	- added via recfile, including ability to disable the default
-	- several of the ones i entered are the same as the friendly filename, but i don't think we want to automate those
-	- i think this is actually better than the automatic subtitles via ':' splits idea, since i'd have a few entries name 'fish' rn for example
-	- also using this to auto generate redirects for shorter urls, for arbitrary files
-- x a lot of stuff is going to be really useless if i can't get it to print the first line insted of filename
-	- if the line starts with # it fails. we get an empty title ("#title") or the filename ("# title").
-		- solved with some ugly hacks:
-			1. frontmatter extension is split in two, one triggers on 'nil' ("anything", but apparently not really) and the other on '#'
-			2. files are just preprocessed with shell to duplicate first line and remove leading/trailing h1 hash
-				- This breaks at least one file that starts '```' despite use of yaml block literal
-	- the line can't be indented. setting it to accept indented lines causes server to hang. NBD
-	- the line does not get rendered normally. the parser consumes it. it's metadata after all
-		- fixed i think, had to comment out node removal
-			- undid this as part of my ugly h1 solve
-- x autolink_pages fails on all sorts of stuff i wouldn't expect, basically any leading punctuation
-	- i strip leading and trailing h1 from the normalized name but i figured the rest could be left intact. apparently not?
-	- the trigger is an issue. setting it to nil, or ' ', is unsuccessful, and several characters (#, $, %) cause a hang
-		- tested all and added several working ('!', '?' ..)
-			- removed these because they don't actually work?
-- x added hotkeys for Toc, Home, Src (accesskey="n") with <u> for active char
-	- ffx: alt-shift-key
-	- x shortcuts to the first 10 headings would be cool but not worth much effort
-		- ! implemented this but it relies on global state and is buggy
-			- i can't pass the number around the template because they only take one arg and it calls itself recursively
-			- i would rather put the accesskeys in the headings themselves instead of the toc, but i don't know how to do this
-- reduced title to 70 chars, which is max for gopher. filename still doesn't display quite right.
-	- ! floating it to the right on list pages is stupid and should be changed
-		- or at least figure out what to "clear" to make it look right in netscape 7.2 
-- Backlinks, See Also added with shell kludge
-- replace branding - logo, name, favicon
-	- fluffy dandelion formed from network graph (nodes and lines)
-		- hand draw with supernote and encode as gif 
-		- just threw up my 1-bit.day avatar for now
-- x <ul> only generated with -, not * or +
-	- this might cause problems. i think it's the only change i've made to markdown handling that is a break not an extension
-- x the backslash in my shruggie did not make it to the published html >:(
-	- this was surprisingly easy to track down. just grepped for '\\\\' and commented out lines 913-916 of markdown/renderer/html/html.go
-		- remains to be seen whether this will have any dire consequences
-			- i certainly don't plan to manually escape shit on this site but who knows what might get passed to the parser by other stuff
-- x improved terrible offpunk support by adding #main and #article ids to game python-readability. don't delete them
-- had to put link text in <span>s in order to avoid underlining annotations which seemed really ugly. seems fine aside from tag clutter
-	- the % is probably stupid bc i would think everything that actually supports the css selector will support utf8
-		- actually lots of systems with utf8 support don't have font support
-		- would a double underline be better?
-	- ! you know we could automatically insert archive links. might be nice
-- x converted typographer extension into ridiculous hack to maintain writing in utf8 without compromising ascii compatibility
-	- we convert em, en, … into ascii equivalent inside a span next to an empty span
-	- css hides ascii span and adds unicode version back to the empty span
-	- i thought this would be more elegant but:
-		1) you can't replace contents outside pseudo-class except with an image 
-		2) you can't hide an element and keep its ::after visible without even worse hacks
-	- i'd like to make this better and support more things i actually use. lets me keep writing in utf8 while improving compatibility
-		- improved this and made it a little more programmatic but still a lot of manual bullshit involved. current list:
-			- — – … ‘’“” ≈ ≠ ≥ ≤ × fractions
-	- this does mean our RSS rendering will have ~=, !=, etc
-	- this is causing issues for certain clients. offpunk inserts a bunch of spaces
-- x we now output all non-ascii characters as decimal html entities
-	- probably won't substantially improve legacy rendering, especially since they probably use a win codepage/iso-whatever, but...
-		- it was the least invasive, most sensible way to fix the problem where I type &sect; and it gets output as literal §
-		- it's a little ridiculous to write &#128556; but it's not like there are a lot of these
-			- the one downside (?) is now unicode will wrap to some random ascii instead of being obviously garbled. the problem is less visible, for good and ill
 - maybe we should put everything through a linter when we build
-- i would like to test the site on a legacy mobile device. many of them, really. the tungsten would be a convenient first.
 - ! we should distinguish between types of calendar entry (text mention, filename)
 - have autolink_pages refer to title metadata - we should not be generating the firstline-title more than once
 - chokes on unicode with preceding space or at beginning of line. seems to be the same problem as tab
 - blank titles cause issues
-- x git history is fucking massive. should try to clean it up or just replace the repo with a shallow clone
 - add IDs and fragments so that backlinks point to the actual link
 - ! deploy/build script needs a complete overhaul
 	- mtimes and mobile sync are totally fucked
@@ -191,7 +112,7 @@ low priority/done:
 	- spaghetti
 	- ! improve performance
 		- look into photo thumbnailing and the ridiculous next/prev helper functions (we should just find these once and store them as values in the page struct)
-		- x using recutils has slowed everything down substantially, like order of magnitude or two. need native golang version
+		- ✓ using recutils has slowed everything down substantially, like order of magnitude or two. need native golang version
 			- really need to be able to parse stuff with a colon, like LINKS
 				- easily patched out, was attempt to validate
 - the excerpt stuff could be more generalized to make !embed more useful
@@ -202,9 +123,76 @@ low priority/done:
 	- leading * and ~ aren't making it through on TOS note (* -> li). also the shruggie seems to be italicizing lol
 - manpage? mobi/palmdoc? 
 - it would be nice if i could build files from subfolders of /txt for stuff like the prairieland gallery. i just copied the main page to gallery.html and deleted most of it. all the nav etc will go stale
-- title cycling still spills contents in a browser that is both pre-details and has CSS disabled. maybe i should revert it
+- mosaic compat
+	- in html 2.0 you can't navigate to an element by id, you have to have <a name="id">
+	- why did <center> stop working?
+		- i guess i dreamed that it supported it, it apparently never did
+- setext (underlined) headings don't seem to work. did i turn them off somehow? anyway, they suck
+- ✓ aliasing for mentions
+	- added via recfile, including ability to disable the default
+	- several of the ones i entered are the same as the friendly filename, but i don't think we want to automate those
+	- i think this is actually better than the automatic subtitles via ':' splits idea, since i'd have a few entries name 'fish' rn for example
+	- also using this to auto generate redirects for shorter urls, for arbitrary files
+- ✓ a lot of stuff is going to be really useless if i can't get it to print the first line insted of filename
+	- if the line starts with # it fails. we get an empty title ("#title") or the filename ("# title").
+		- solved with some ugly hacks:
+			1. frontmatter extension is split in two, one triggers on 'nil' ("anything", but apparently not really) and the other on '#'
+			2. files are just preprocessed with shell to duplicate first line and remove leading/trailing h1 hash
+				- This breaks at least one file that starts '```' despite use of yaml block literal
+	- the line can't be indented. setting it to accept indented lines causes server to hang. NBD
+	- the line does not get rendered normally. the parser consumes it. it's metadata after all
+		- fixed i think, had to comment out node removal
+			- undid this as part of my ugly h1 solve
+- ✓ autolink_pages fails on all sorts of stuff i wouldn't expect, basically any leading punctuation
+	- i strip leading and trailing h1 from the normalized name but i figured the rest could be left intact. apparently not?
+	- the trigger is an issue. setting it to nil, or ' ', is unsuccessful, and several characters (#, $, %) cause a hang
+		- tested all and added several working ('!', '?' ..)
+			- removed these because they don't actually work?
+- ✓ added hotkeys for Toc, Home, Src (accesskey="n") with <u> for active char
+	- ffx: alt-shift-key
+	- ✓ shortcuts to the first 10 headings would be cool but not worth much effort
+		- ! implemented this but it relies on global state and is buggy
+			- i can't pass the number around the template because they only take one arg and it calls itself recursively
+			- i would rather put the accesskeys in the headings themselves instead of the toc, but i don't know how to do this
+- reduced title to 70 chars, which is max for gopher. filename still doesn't display quite right.
+	- floating it to the right on list pages is stupid and should be changed
+		- ✓ or at least figure out what to "clear" to make it look right in netscape 7.2 
+- Backlinks, See Also added with shell kludge
+- ✓ replace branding - logo, name, favicon
+	- fluffy dandelion formed from network graph (nodes and lines)
+		- hand draw with supernote and encode as gif 
+		- just threw up my 1-bit.day avatar for now
+- ✓ <ul> only generated with -, not * or +
+	- this might cause problems. i think it's the only change i've made to markdown handling that is a break not an extension
+- ✓ the backslash in my shruggie did not make it to the published html >:(
+	- this was surprisingly easy to track down. just grepped for '\\\\' and commented out lines 913-916 of markdown/renderer/html/html.go
+		- remains to be seen whether this will have any dire consequences
+			- i certainly don't plan to manually escape shit on this site but who knows what might get passed to the parser by other stuff
+- ✓ improved terrible offpunk support by adding #main and #article ids to game python-readability. don't delete them
+- ✓ had to put link text in <span>s in order to avoid underlining annotations which seemed really ugly. seems fine aside from tag clutter
+	- the % is probably stupid bc i would think everything that actually supports the css selector will support utf8
+		- actually lots of systems with utf8 support don't have font support
+		- would a double underline be better?
+	- we could automatically insert archive links
+- ✓ converted typographer extension into ridiculous hack to maintain writing in utf8 without compromising ascii compatibility
+	- we convert em, en, … into ascii equivalent inside a span next to an empty span
+	- css hides ascii span and adds unicode version back to the empty span
+	- i thought this would be more elegant but:
+		1) you can't replace contents outside pseudo-class except with an image 
+		2) you can't hide an element and keep its ::after visible without even worse hacks
+	- i'd like to make this better and support more things i actually use. lets me keep writing in utf8 while improving compatibility
+		- improved this and made it a little more programmatic but still a lot of manual bullshit involved. current list:
+			- — – … ‘’“” ≈ ≠ ≥ ≤ × fractions
+	- this does mean our RSS rendering will have ~=, !=, etc
+	- this is causing issues for certain clients. offpunk inserts a bunch of spaces
+- ✓ we now output all non-ascii characters as decimal html entities
+	- probably won't substantially improve legacy rendering, especially since they probably use a win codepage/iso-whatever, but...
+		- it was the least invasive, most sensible way to fix the problem where I type &sect; and it gets output as literal §
+		- it's a little ridiculous to write &#128556; but it's not like there are a lot of these
+			- the one downside (?) is now unicode will wrap to some random ascii instead of being obviously garbled. the problem is less visible, for good and ill
+- ✓ title cycling still spills contents in a browser that is both pre-details and has CSS disabled. maybe i should revert it
 	- yeah this is bothering me and it's not cute enough to be worth it, removing for now. commit# 0d501ae if i want to give it another shot later
-- x unicode in titles isn't getting escaped
+- ✓ unicode in titles isn't getting escaped
 	- this is because escaping was implemented (by claude ;_;) in markdown/renderer/html/html.go RawWrite()
 		- so, this is the markdown renderer. all markdown content will be transformed, but stuff in my templates won't
 		- options:
@@ -222,13 +210,21 @@ low priority/done:
 				- this might be easier, but then i have to litter it all through the templates, and will probably end up double-escaping stuff
 					- ok yeah i went and did this. it sucks but that's mostly due to DRY failures. escaping only on output makes sense
 			- i did... both! i think it slowed the build way the fuck down...
+- ✓ we should have an HTTP version of meander, there's a decent number now. and that can be my place for unilateral directory-ing, can link on insecure.club
+- ✓ sort See Also by number of tags in common
+	- got this done and truncated related to 5 entries
+	- sort: (tags in common -> alpha) -> modtime -> alpha
+		- ie: most relevant is first, least relevant are sorted by modtime, and any ties are broken by title sort
+	- i was just removing all of the least relevant and alpha sorting but this meant that:
+		- single tag posts always surfaced posts starting with A
+		- a post with two tags had fewer matches than one with a single tag
 
 
 longterm notions
 - other protocols like gopher
 	- got started with gemini and ehhehhhehhhhh. is it really worth it? much more annoying than anticipated
 		- gemtext missing Kinds:
-			- x Footnote
+			- ✓ Footnote
 				- suboptimal but implemented
 					- not sure if it will work properly with multiple references to the same footnote
 					- would be better to put the footnote under the current <p> like with links
@@ -236,17 +232,17 @@ longterm notions
 						- changed it to use # instead of ^ because less treats caret as the start of a regex
 						- left the brackets in the footnote so you can do eg: /#1] (so you don't match #11, #12, etc)
 			- Table
-			- x wikilink? patched and working but never added the kind i don't think
+			- ✓ wikilink? patched and working but never added the kind i don't think
 			- definitionlist
 		- other gemini:
-			- x ascii downgrade is making it into gemtext (<span>s) even though i commented out typographer
+			- ✓ ascii downgrade is making it into gemtext (<span>s) even though i commented out typographer
 				- it's because we were using the same AST and i guess my replacements are kind of fucked up, should be done at render time. then we can reuse the old ast
 			- still using html.template which is probably going to be a problem eventually
 			- no proper templates or extension support
 				- added hashtag support. well, rendering it works. the actual pages don't build
 					- might be better to re-parse hashtags into links
 					- they have annoying unconditional preceding linebreaks rn, dumb hack
-			- x link inside blockquote is rendered like: > => which i don't think will work
+			- ✓ link inside blockquote is rendered like: > => which i don't think will work
 				- blockquotes are just kind of fucked up in general
 			- link inside em isn't rendered at all, just "__" (see: possessor)
 				- it renders now, curly braces and all, but then no link. told linkOnly that <em> should never be elided

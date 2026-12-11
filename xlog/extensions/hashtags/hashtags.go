@@ -215,6 +215,20 @@ func (t addParents) Transform(doc *ast.Document, reader text.Reader, pc parser.C
 		tagsfile = LoadRecfile("tags")
 	}
 
+	// walk it twice for dedup since i can't figure out a less bad option
+	tags := make(map[string]bool)
+	ast.Walk(doc, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+		if entering {
+			for c := node.FirstChild(); c != nil; c = c.NextSibling() {
+				n, ok := c.(*Hashtag)
+				if ok {
+					tags[string(n.Value)] = true
+				}
+			}
+		}
+		return ast.WalkContinue, nil
+	})
+
 	ast.Walk(doc, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
 			return ast.WalkContinue, nil
@@ -234,13 +248,15 @@ func (t addParents) Transform(doc *ast.Document, reader text.Reader, pc parser.C
 			np := n.Parent()
 			for i := range(parents) {
 				clean := strings.ToLower(strings.Replace(parents[i], "#", "", 1))
-				parent := &Hashtag{
-					Value: []byte(clean),
-					Unique: unique.Make(clean),
+				if tags[clean] == false {
+					parent := &Hashtag{
+						Value: []byte(clean),
+						Unique: unique.Make(clean),
+					}
+					np.InsertAfter(np, n, parent)
+					space := ast.NewString([]byte(" "))
+					np.InsertAfter(np, n, space)
 				}
-				np.InsertAfter(np, n, parent)
-				space := ast.NewString([]byte(" "))
-				np.InsertAfter(np, n, space)
 			}
 		}
 
