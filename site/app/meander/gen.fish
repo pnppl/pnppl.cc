@@ -18,8 +18,25 @@ function htmlify
 #	export "LC_ALL=$temp"
 end
 
-cat links.md | grep '^h' > .links.txt &&
-sed -i 's|http://|https://|g' .links.txt &&
-fish ../nagi/generate.fish --in=".links.txt" --out=".p"
+echo HTTPS...
+cat links.md | grep '^h' > .links-sec.txt &&
+sed -i 's|http://|https://|g' .links-sec.txt &&
+fish ../nagi/generate.fish --in=".links-sec.txt" --out=".p"
+
+echo
+echo
+echo HTTP...
+cat links.md | grep '^http:' > .links-http.txt &&
+cat links-http-only.md | grep '^h' >> .links-http.txt &&
+fish ../nagi/generate.fish --in=".links-http.txt" --out=".p-http"
+
+set NUM_SITES (cat .links-sec.txt | count)
+set NUM_HTTP_SITES (cat .links-http.txt | count)
+cat index.html.templ |
+sed "s/NUM_SITES/$NUM_SITES/g" |
+sed "s/NUM_HTTP_SITES/$NUM_HTTP_SITES/g" > index.html
+
+cat links.md links-http-only.md > links-combined.md
+htmlify links-combined
+
 htmlify blocked
-htmlify links

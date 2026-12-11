@@ -25,6 +25,7 @@ https://ploum.net/2026-01-05-unteaching_github.html
 https://prairielanddefendants.com/resources/zines-flyers/
 https://sexabolition.blog/fuck-biological-sex-we-have/
 https://site.sebasmonia.com/posts/2026-04-09-the-redirection-of-traffic-from-web-to-ai-doesn-t-happen-in-a-vacuum.html
+https://smallcypress.neocities.org/digitalgarden
 https://tagonist.livejournal.com/199563.html
 https://theanarchistlibrary.org/library/peter-gelderloos-how-nonviolence-protects-the-state
 https://thomaswebb.net/2024/11/16/the-normal-people-understanders/
@@ -133,3 +134,4 @@ http://velveteen.one/
 http://www.floodgap.com/
 http://www.prole.info/
 http://xn--gckvb8fzb.com/
+

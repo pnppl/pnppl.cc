@@ -36,22 +36,24 @@ end
 sort -R "$in" > ".smallweb-shuffled.txt"
 set in ".smallweb-shuffled.txt"
 
+## There's an off-by-one in here somewhere
+
 # handle first element
 set last (math (count (cat $in)) - 1)
 print_html $last (head -1 $in) 1 0
-echo -n "1/$last"
+echo -n "1/$(math $last + 1)"
 
 # handle middle elements
 set i 1
 for line in (tail -n +2 $in)
 	print_html (math $i - 1) "$line" (math $i + 1) $i
-	echo -n " $i/$last"
+	echo -n " $(math $i + 1)/$(math $last + 1)"
 	set i (math $i + 1)
 end
 
 # handle last element
 print_html (math $last - 1) (tail -1 $in) 0 $last
-echo -n " $last/$last"
+echo -n " $(math $last + 1)/$(math $last + 1)"
 
 for ssi in !*.htm
 	cp "$ssi" "$out/$ssi"
