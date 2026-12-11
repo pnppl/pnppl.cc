@@ -1,8 +1,8 @@
-<div class="photos">
+<center>
 	{{ range .photos -}}
 	<a href="{{ .Original }}">
 		<img src="{{ .Thumbnail }}" class="photo" alt="{{ .Name }}" title="{{ .Name }}">
 	</a>
 	<br>
 	{{- end }}
-</div>
+</center>

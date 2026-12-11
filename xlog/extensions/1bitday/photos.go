@@ -46,7 +46,7 @@ func (p *Photo) Name() string {
 	return base[:len(base)-len(ext)]
 }
 
-func (*Photo) FileName() string         { return "" }
+func (p *Photo) FileName() string         { return p.Original }
 func (*Photo) Exists() bool             { return false }
 func (*Photo) Content() xlog.Markdown   { return "" }
 func (*Photo) Delete() bool             { return false }
@@ -76,46 +76,34 @@ func NewPhoto(path string) (*Photo, error) {
 
 func photosShortcode(tpl string) func(xlog.Markdown) template.HTML {
 	return func(input xlog.Markdown) template.HTML {
-		p := strings.TrimSpace(string(input))
-
+		dirs := strings.Split(strings.TrimSpace(string(input)), " ")
+		var err error
 		photos := []*Photo{}
-
-		pics, err := filepath.Glob(p + "/*.gif")
-		if err != nil {
-			return template.HTML(err.Error())
-		}
-		for _, file := range pics {
-			photo, err := NewPhoto(file)
+		for _, p := range(dirs) {
+			pics, err := filepath.Glob(p + "/*.gif")
 			if err != nil {
 				return template.HTML(err.Error())
 			}
-
-			photos = append(photos, photo)
-		}
-
-		// original version. recurses and does some checks
-		/*
-		err := filepath.WalkDir(p, func(file string, d fs.DirEntry, err error) error {
-
-			if d.Type().IsRegular() && supportedExt.Include(strings.ToLower(path.Ext(file))) {
+			for _, file := range pics {
 				photo, err := NewPhoto(file)
 				if err != nil {
-					return err
+					return template.HTML(err.Error())
 				}
 
 				photos = append(photos, photo)
 			}
-
-			return nil
-		})
-		*/
+		}
 
 		if err != nil {
 			return template.HTML(err.Error())
 		}
 
 		slices.SortFunc(photos, func(i, j *Photo) int {
-//			return j.Time.Compare(i.Time)
+			diri := path.Dir(i.FileName())
+			dirj := path.Dir(j.FileName())
+			if diri != dirj {
+				return strings.Compare(diri, dirj)
+			}
 			return strings.Compare(i.Name(), j.Name())
 		})
 

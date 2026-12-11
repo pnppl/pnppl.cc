@@ -633,9 +633,6 @@ a.navbar-item.active:active {
 */
 
 /* Photos */
-.photos {
-	text-align: center;
-}
 .photo {
 	max-height: 80vh;
 	max-width: 90%;
@@ -940,8 +937,8 @@ a.navbar-item:visited {
 	color: #69748C;
 	padding: 0 1em;
 }
-/* center our cards of the now... i could have sworn single images alone used to be auto centered, investigate */
-p:has(img[src$="modern-witch.gif"]) {
+/* i could have sworn single images alone used to be auto <center>ed, investigate */
+#article > p:has(>img:only-child) {
 	text-align: center;
 }
 
