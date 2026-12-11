@@ -1305,11 +1305,9 @@ div.navbar {
 	div.navbar .navbar-item {
 		padding: 0.5em 0.25em;
 	}
-	.table-of-contents #table-of-contents-list > details > .menu-list,
-	.menu-list ul {
-		list-style: none;
-		margin-left: 0;
-		padding-left: 0;
+	.table-of-contents ol,
+	.table-of-contents ul {
+		margin-left: 1.75em;
 	}
 	h1,
 	h2,
@@ -1317,7 +1315,7 @@ div.navbar {
 	h4,
 	h5,
 	h6 {
-		font-size: 1em;
+		font-size: 1.1em;
 	}
 	#next-prev {
 		flex-wrap: wrap;
@@ -1335,6 +1333,12 @@ div.navbar {
 	}
 	.navbar-end {
 		min-height: initial;
+	}
+	.table-of-contents #table-of-contents-list > details > .menu-list,
+	.menu-list ul {
+		list-style: none;
+		margin-left: 0;
+		padding-left: 0;
 	}
 	.navbar .icon,
 	#RSS,
