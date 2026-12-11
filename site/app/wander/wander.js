@@ -61,7 +61,6 @@ const wander = {
 		'https://www.churchofeuthanasia.org/catalog/video.html',
 		'https://www.fuckyoutube.lol/youtube_abyss',
 		'https://www.juliaserano.com/music.html',
-		'https://www.rifters.com/blindsight/vampires.htm',
 
 		// Game/interactive
 		'https://aidn.jp/mikutap/',
@@ -121,17 +120,16 @@ const wander = {
 		'https://defianceohio.terrorware.com/audio/',
 		'https://echoesofbluemars.org/',
 		'https://handthing.party/',
+		'https://web.archive.org/web/20190215203821if_/http://www.rifters.com/blindsight/vampires.htm',
 		'https://smokepowered.com/',
 		'https://wonthelp.info/',
 		'https://www.quoteunquoterecords.com/qur022.htm',
 
 		// Game/interactive
-		'https://archive.org/details/flyguy_flash',
 		'https://trek.epicrandomness.com',
 
 		// Misc. resource
 		'https://temblast.com/android.htm',
-		'https://triapul.cz/automa/gimp_dither',
 		'https://vivivi.leprd.space/webmastery/pre-css-attributes/',
 		'https://web1.0hosting.net/',
 		'https://wiby.me',

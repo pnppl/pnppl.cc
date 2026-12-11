@@ -12,6 +12,8 @@ todo:
 	- had gotten rid of negative margins but they're back in the death note <_< >_>
 		- put one back for quote-attr...
 	- most (xlog) pages are too wide in Dillo and cause horizontal scroll
+		- nothing i've tried has helped
+		- but I did add overflow-x: clip back (body AND html). now no hscroll and stuff fits down to like 100px. i thought i had that before, did it cause issues?
 	- ✓ width media queries are based on my shitty laptop resolution of 768 pixels... but that's the height, not width... wtf
 	- ✓ too wide on tablet, it acts like a big phone (TOC not on side)
 	- ✓ couldn't get the home icon to behave so I just hide it on mobile

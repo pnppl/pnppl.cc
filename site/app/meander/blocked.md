@@ -44,3 +44,9 @@ https://twcclassics.com/
 http://crimethinc.com/2019/04/08/against-the-logic-of-the-guillotine-why-the-paris-commune-burned-the-guillotine-and-we-should-too
 http://supercommunity.e-flux.com/texts/the-great-silence/
 http://wol.fm/blog/utopian-scholastic.html
+
+### Game/interactive
+http://archive.org/details/flyguy_flash
+
+### Misc. resource
+http://triapul.cz/automa/gimp_dither

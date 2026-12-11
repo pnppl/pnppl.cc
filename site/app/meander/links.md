@@ -52,7 +52,6 @@ https://thefinalstrawradio.nublogs.org/post/2026/04/12/the-life-and-ideas-of-joh
 https://www.churchofeuthanasia.org/catalog/video.html
 https://www.fuckyoutube.lol/youtube_abyss
 https://www.juliaserano.com/music.html
-https://www.rifters.com/blindsight/vampires.htm
 
 ### Game/interactive
 https://aidn.jp/mikutap/
@@ -112,17 +111,16 @@ http://archive.org/details/MindWebs_201410
 http://defianceohio.terrorware.com/audio/
 http://echoesofbluemars.org/
 http://handthing.party/
+http://web.archive.org/web/20190215203821if_/http://www.rifters.com/blindsight/vampires.htm
 http://smokepowered.com/
 http://wonthelp.info/
 http://www.quoteunquoterecords.com/qur022.htm
 
 ## Game/interactive
-http://archive.org/details/flyguy_flash
 http://trek.epicrandomness.com
 
 ### Misc. resource
 http://temblast.com/android.htm
-http://triapul.cz/automa/gimp_dither
 http://vivivi.leprd.space/webmastery/pre-css-attributes/
 http://web1.0hosting.net/
 http://wiby.me
