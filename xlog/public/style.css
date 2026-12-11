@@ -435,6 +435,9 @@ div.content {
 div.icon-text {
 	display: flex;
 }
+.icon img {
+	max-width: inherit;
+}
 
 /* === Tag === */
 .tag {
@@ -793,6 +796,7 @@ a.button.is-small {
 	background-color: silver;
 	color: black;
 	text-align: center;
+	align-items: center;
 }
 a.navbar-item:active,
 a.button:active,
@@ -1192,31 +1196,17 @@ pre.chroma {
 }
 
 /* === Media Queries === */
-@media screen and (min-width: 1024px) {
-	div.navbar {
-		padding: 0;
-	}
-	.navbar-item {
-		align-items: center;
-	}
-	.container {
-		max-width: 960px;
-	}
+/* "fullscreen" */
+#main {
+	max-width: 60em;
+}
+div.navbar {
+	max-width: 77em;
+	padding: 0 0.5em;
 }
 
-@media screen and (min-width: 1216px) {
-	.container:not(.is-max-desktop) {
-		max-width: 1152px;
-	}
-}
-
-@media screen and (min-width: 1408px) {
-	.container:not(.is-max-desktop) {
-		max-width: 1344px;
-	}
-}
-
-@media screen and (max-width: 1023px) {
+/* intermediate */
+@media screen and (max-width: 800px) {
 	.navbar-menu {
 		flex-wrap: wrap;
 	}
@@ -1225,13 +1215,13 @@ pre.chroma {
 		align-content: center;
 		flex-grow: 1;
 	}
-	.navbar-item > .icon {
-		display: none;
+	#table-of-contents-list {
+		width: 50%;
 	}
 }
 
 /* mobile */
-@media screen and (max-width: 767px) and (pointer: coarse) {
+@media screen and (max-width: 600px) and (pointer: coarse) {
 	@font-face {
 		font-family: "Victor Mono Medium";
 		font-style: normal;
@@ -1279,7 +1269,7 @@ pre.chroma {
 }
 
 /* mobile or just skinny */
-@media (max-width: 767px) {
+@media (max-width: 600px) {
 	#table-of-contents-list {
 		float: none;
 		margin-left: 0;
@@ -1303,6 +1293,58 @@ pre.chroma {
 	}
 	.content ul {
 		margin-left: 1em;
+	}
+}
+
+/* small (phone) */
+@media screen and (max-width: 356px) {
+	#main,
+	div.navbar {
+		padding: 0 0.25em;
+	}
+	div.navbar .navbar-item {
+		padding: 0.5em 0.25em;
+	}
+	.table-of-contents #table-of-contents-list > details > .menu-list,
+	.menu-list ul {
+		list-style: none;
+		margin-left: 0;
+		padding-left: 0;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-size: 1em;
+	}
+	#next-prev {
+		flex-wrap: wrap;
+	}
+}
+
+/* teeny (watch, pda) */
+@media screen and (max-width: 200px) {
+	div.navbar,
+	div.navbar .navbar-item {
+		padding: 0;
+	}
+	.navbar-li {
+		flex-basis: 100%;
+	}
+	.navbar-end {
+		min-height: initial;
+	}
+	.navbar .icon,
+	#RSS,
+	.table-of-contents #table-of-contents-list > details > .menu-list ol,
+	a.to-toc,
+	.head-sect:after {
+		display: none;
+	}
+	h1 {
+		font-size: 0.9em;
 	}
 }
 

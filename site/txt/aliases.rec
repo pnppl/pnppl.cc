@@ -39,6 +39,10 @@ alias: find
 page: +/tags
 alias: tags
 
+page: 1-bit.day
+alias: 1bitday
+alias: 1bit.day
+
 page: 2026-01-01_possessor
 alias: possessor
 

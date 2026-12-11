@@ -4,8 +4,6 @@ https://vivivi.leprd.space/webmastery/pre-css-attributes/
 todo: 
 - css
 	- nicer ul styling
-	- couldn't get the home icon to behave so I just hide it on mobile
-		- in offpunk `view full` it takes up an entire page <_>
 	- i think i wanna re-boldify the headings, and i'd like to indent the H2s or something so they are more visually childen of h1s
 		- can also indent the following text with eg h2 ~ p: margin-left
 		- should we try to wrap sections in <details>?
@@ -14,9 +12,10 @@ todo:
 	- had gotten rid of negative margins but they're back in the death note <_< >_>
 		- put one back for quote-attr...
 	- most (xlog) pages are too wide in Dillo and cause horizontal scroll
-	- width media queries are based on my shitty laptop resolution of 768 pixels... but that's the height, not width... wtf
-		- seems like it works ok but uh. should be changed to something more normal. 640, 800, 1024...
-	- too wide on tablet, it acts like a big phone (TOC not on side)
+	- ✓ width media queries are based on my shitty laptop resolution of 768 pixels... but that's the height, not width... wtf
+	- ✓ too wide on tablet, it acts like a big phone (TOC not on side)
+	- ✓ couldn't get the home icon to behave so I just hide it on mobile
+		- in offpunk `view full` it takes up an entire page <_>
 - make tags by links to posts prettier. maybe swap tags and filename?
 - get rid of shell postprocessing
 	- ✓ finish_toc: we get no toc if the document has no headings, even if we have backlinks/see also
