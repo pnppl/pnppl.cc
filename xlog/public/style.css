@@ -432,11 +432,14 @@ div.content {
 	gap: 0.25em;
 /*	line-height: 1.5em; */
 }
-div.icon-text {
-	display: flex;
-}
 .icon img {
 	max-width: inherit;
+}
+#mod-txt {
+	display: flex;
+}
+#mod-txt .icon-text {
+	flex: 1;
 }
 
 /* === Tag === */
@@ -805,6 +808,9 @@ a.navbar-item.active {
 }
 a.navbar-item:visited {
 	color: black;
+}
+.table-of-contents summary {
+	padding-bottom: 1px;
 }
 .table-of-contents summary::marker {
 	display: none;
@@ -1339,6 +1345,12 @@ div.navbar {
 	}
 	.navbar-end {
 		min-height: initial;
+	}
+	#mod-txt {
+		display: block;
+	}
+	#mod-txt > * {
+		display: inline;
 	}
 	.table-of-contents #table-of-contents-list > details > .menu-list,
 	.menu-list ul {
