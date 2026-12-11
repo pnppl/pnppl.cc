@@ -58,10 +58,8 @@ html {
 	background-color: white;
 	box-sizing: border-box;
 	font-size: 1em;
-/*	min-width: 300px; */
-	overflow-x: hidden;
-	overflow-y: auto;
 	text-rendering: optimizeLegibility;
+	overflow-x: clip;
 /*	some webkit bullshit */
 	text-size-adjust: 100%;
 }
@@ -71,6 +69,7 @@ body {
 	font-weight: 400;
 	line-height: 1.5;
 	padding: 0.75em 0;
+	overflow-x: clip;
 }
 :focus-visible {
 	outline: medium solid lightseagreen;
@@ -213,7 +212,8 @@ h2 {
 	font-size: 150%;
 	font-weight: bold;
 	line-height: 1.125;
-	margin: 1em;
+	margin: 1em auto;
+	padding: 0 1em;
 }
 .subtitle {
 	font-style: normal;
@@ -1297,7 +1297,7 @@ div.navbar {
 }
 
 /* small (phone) */
-@media screen and (max-width: 356px) {
+@media screen and (max-width: 360px) {
 	#main,
 	div.navbar {
 		padding: 0 0.25em;
@@ -1305,9 +1305,15 @@ div.navbar {
 	div.navbar .navbar-item {
 		padding: 0.5em 0.25em;
 	}
+	.title {
+		padding: 0;
+	}
+	.table-of-contents li a {
+		padding: 0.25em 0.5em;
+	}
 	.table-of-contents ol,
 	.table-of-contents ul {
-		margin-left: 1.75em;
+		margin-left: 1.5em;
 	}
 	h1,
 	h2,
@@ -1340,15 +1346,27 @@ div.navbar {
 		margin-left: 0;
 		padding-left: 0;
 	}
+	.table-of-contents #table-of-contents-list > details > .menu-list ol {
+		list-style: square;
+		margin-left: 0.75em;
+	}
 	.navbar .icon,
 	#RSS,
-	.table-of-contents #table-of-contents-list > details > .menu-list ol,
+	.table-of-contents ol ol ol ol,
 	a.to-toc,
-	.head-sect:after {
+	.head-sect:after,
+	#email span {
 		display: none;
 	}
 	h1 {
 		font-size: 0.9em;
+	}
+	#email:before {
+		content: "E";
+		text-decoration: 2px underline;
+	}
+	#email:after {
+		content: "mail...";
 	}
 }
 
