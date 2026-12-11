@@ -391,9 +391,8 @@ func titleDesc(tag string) template.HTMLAttr {
 // there doesn't seem to be any way to easily convert to plaintext so fuck it regex
 func strip(desc string) string {
 	// delete <...>
-	desc = strings.ReplaceAll(desc, `/[<][^>]+[>]/`, "")
-	// delete [[...]]
-	return strings.ReplaceAll(desc, `/!?(\[\[)([^]]+)(\]\])/`, "")
+	re := regexp.MustCompile(`[<][^>]+[>]`)
+	return re.ReplaceAllString(desc, "")
 }
 
 // lil wikilink parser/renderer
