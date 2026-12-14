@@ -1,13 +1,13 @@
 %rec: Hashtag
 %doc: Hashtag.
-%allowed: tag desc implies
+%allowed: tag desc implies color
 %mandatory: tag
-%unique: tag desc
+%unique: tag desc color
 %singular: tag
 %singular: desc
 %key: tag
 %sort: tag
-%type: tag,desc,implies line
+%type: tag,desc,implies,color line
 
 #tag: #anime
 #desc: About Japanese-style cartoons; implies manga when combined with #comics.
@@ -34,12 +34,15 @@ desc: About comics other people drew.
 
 tag: #essay
 desc: Long and/or self-serious and/or persuasive.
+color: green
 
 tag: #fav
 desc: My best stuff, according to me.
+color: green
 
 tag: #fiction
 desc: Fiction I wrote.
+color: green
 
 tag: #film
 #implies: #film-tv
@@ -47,6 +50,7 @@ tag: #film
 tag: #fish
 desc: The shell, not the animal.
 #implies: #tech
+color: blue
 
 tag: #hw
 desc: Hardware.
@@ -64,6 +68,7 @@ implies: #comics
 
 tag: #meta
 desc: Site navigation and posts about the site.
+color: purple
 
 #tag: #film-tv
 #desc: Umbrella tag for film and TV.
@@ -77,6 +82,7 @@ desc: Palm OS.
 
 tag: #phil
 desc: Philosophy.
+color: orange
 
 tag: #photo
 desc: Photos I took.
@@ -89,11 +95,20 @@ implies: #visual-art
 tag: #poem
 desc: Poems I wrote.
 
+tag: #politics
+color: orange
+
+tag: #rant
+color: red
+
 tag: #recipe
 desc: All #vegan.
 
 tag: #review
 desc: Not necessarily actual reviews so much as collected notes and thoughts and reflection on my personal experience, but I try to reserve it for when I make some assessment of quality.
+
+tag: #sex
+color: red
 
 tag: #sf
 desc: Science fiction.
@@ -118,3 +133,4 @@ desc: This tag excludes most [[recipe|##recipe]]s because they're all vegan anyw
 
 tag: #visual-art
 desc: Umbrella tag for [[comic|##comic]]s, [[photo|##photo]]s, #pixel-art, and #text-art that I made.
+color: pink

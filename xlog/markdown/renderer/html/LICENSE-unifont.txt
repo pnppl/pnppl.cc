@@ -1,1 +1,1 @@
-../../../public/emoji-unifont/LICENSE.txt
+../../../../site/img/emoji-unifont/LICENSE.txt

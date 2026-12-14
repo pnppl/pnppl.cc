@@ -68,7 +68,7 @@ func render(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.
 			if total == done {
 				isDone = "is-success"
 			}
-			fmt.Fprintf(w, `<span class="tag is-rounded %s">%d/%d</span> `, isDone, done, total)
+			fmt.Fprintf(w, `<span class="tag %s">%d/%d</span> `, isDone, done, total)
 		}
 	} else {
 		w.WriteString(`</a>`)

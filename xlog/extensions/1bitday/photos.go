@@ -43,7 +43,16 @@ type Photo struct {
 func (p *Photo) Name() string {
 	base := path.Base(p.Original)
 	ext := path.Ext(base)
-	return base[:len(base)-len(ext)]
+//	println(p.Original)
+	_, chunk, _ := strings.Cut(p.Original, "1bitday")
+//	println(chunk)
+	folder := strings.Split(chunk, "/")
+//	println(folder[1])
+	attr := ""
+	if len(folder) > 2 && base[:len(base)] != folder[1] {
+		attr = " (" + folder[1] + ")"
+	}
+	return base[:len(base)-len(ext)] + attr
 }
 
 func (p *Photo) FileName() string         { return p.Original }

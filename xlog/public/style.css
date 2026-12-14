@@ -11,12 +11,12 @@
 	--menu-item-bg-l-delta: 0%;
 }
 /* i keep wanting to get rid of these but i feel like they make it easier to see what you're clicking and distinguish different kinds of links */
-a.tag:hover {
-	--tag-bg-l-delta: var(--hover-bg-l-delta);
-}
-a.tag:active {
-	--tag-bg-l-delta: var(--active-bg-l-delta);
-}
+/*a.tag:hover { */
+/*	--tag-bg-l-delta: var(--hover-bg-l-delta); */
+/*} */
+/*a.tag:active { */
+/*	--tag-bg-l-delta: var(--active-bg-l-delta); */
+/*} */
 .menu-list a:hover {
 	--menu-item-bg-l-delta:var(--hover-bg-l-delta)
 }
@@ -273,6 +273,9 @@ code {
 	font-weight: normal;
 	padding: 0.2em 0.5em;
 }
+p > code {
+	border: 1px solid gray;
+}
 pre {
 	color: #2c303a;
 	font-size: 0.875em;
@@ -443,23 +446,113 @@ div.content {
 }
 
 /* === Tag === */
-.tag {
+a.tag {
 	align-items: center;
-	background-color: hsl(221, 14%, calc(94% + var(--tag-bg-l-delta)));
-	border-radius: 0.375em;
-	color: #2c303a;
+/*	background-color: hsl(221, 14%, calc(94% + var(--tag-bg-l-delta))); */
+/*	border-radius: 0.375em; */
+/*	color: #2c303a; */
 	display: inline;
 	display: inline-flex;
 	font-size: 0.75em;
 	height: 2em;
 	justify-content: center;
 /*	line-height: 1.5; */
-	padding-left: 0.75em;
-	padding-right: 0.75em;
+	padding: 0 0.75em;
 	white-space: nowrap;
 	position: relative;
 	top: -1px;
-	cursor: pointer;
+	margin: -2px 0;
+	padding: 0 0.5em;
+/*	border-color: transparent lightgray gray lightgray; */
+/*	border-bottom: 1px solid gray; */
+/*	background: lemonchiffon; */
+/*	background: #ffb; */
+/*	background: #ffffd0; */
+	background: #ffc;
+	text-decoration: none;
+/*	color: mediumblue; */
+	color: #00a;
+}
+body a.tag:visited {
+	color: purple;
+}
+.tag:hover,
+.tag:hover:after {
+	border-radius: 0 0 1.5em 0;
+}
+.tag:hover:after {
+	content: "";
+	position: absolute;
+	right: 0.2em;
+	bottom: 0.1em;
+	height: 0.75em;
+	width: 0.75em;
+	border: 0;
+/*	background: khaki; */
+/*	background: #ecdf6c; */
+	background: #ed8;
+	user-select: none;
+	pointer-events: none;
+}
+.tag.red {
+/*	background: #ffd5cc; */
+/*	background: #ffd6c3; */
+	background: #fcb;
+}
+.tag.red:hover:after {
+/*	background: #e8a; */
+	background: #fa9;
+}
+.tag.orange {
+/*	background: #fda; */
+/*	background: #ffebcc; */
+	background: #feb;
+}
+.tag.orange:hover:after {
+/*	background: #ea8; */
+	background: #eba;
+}
+.tag.green {
+/*	background: palegreen; */
+	background: #dfc;
+}
+.tag.green:hover:after {
+/*	background: #6d6; */
+/*	background: #9d9; */
+	background: #ada;
+}
+.tag.blue {
+/*	background: paleturquoise; */
+/*	background: #cce5ff; */
+	background: #def;
+}
+.tag.blue:hover:after {
+/*	background: skyblue; */
+/*	background: #8be; */
+/*	background: #9bd; */
+	background: #add;
+}
+.tag.purple {
+/*	background: #dcd; */
+/*	background: #f5e0ff; */
+	background: #edf;
+}
+.tag.purple:hover:after {
+/*	background: #bad; */
+/*	background: #a8e; */
+	background: #daf;
+}
+.tag.pink {
+/*	background: #fbf; */
+/*	background: #fde; */
+/*	background: #ffcce6; */
+/*	background: #fee; */
+	background: #ffe0df;
+}
+.tag.pink:hover:after {
+/*	background: #f9d; */
+/*	background: #e8d; */
+	background: #ead;
 }
 
 /* === Menu === */
@@ -948,8 +1041,14 @@ a.navbar-item:visited {
 	padding: 0 1em;
 }
 /* i could have sworn single images alone used to be auto <center>ed, investigate */
-#article > p:has(>img:only-child) {
+/* problem: text nodes are not children!
+#article > p:has(>img:only-child:not(.emoji)) {
 	text-align: center;
+}
+*/
+.emoji {
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
 }
 
 /* === Typographic Entities === */
@@ -1402,9 +1501,10 @@ div.navbar {
 	.message .message-body {
 		background-color: hsl(var(--msg-h), var(--msg-s), 14%);
 	}
-	.tag {
-		background-color: hsl(221, 14%, calc(14% + var(--tag-bg-l-delta)));
-	}
+
+/*	.tag { */
+/*		background-color: hsl(221, 14%, calc(14% + var(--tag-bg-l-delta))); */
+/*	} */
 
 	html {
 		background-color: black;
@@ -1493,7 +1593,7 @@ div.navbar {
 	/* --text */
 	body,
 	pre,
-	.tag,
+/*	.tag, */
 	.menu-list > a,
 	.menu-list li > a {
 		color: #cbcfd8;
@@ -1501,6 +1601,10 @@ div.navbar {
 	.menu-list > a,
 	.menu-list li > a {
 		background-color: hsl(221, 14%, calc(0% + var(--menu-item-bg-l-delta)));
+	}
+
+	img[src*=emoji-unifont] {
+		filter: invert();
 	}
 
 	/* Dracula syntax theme */

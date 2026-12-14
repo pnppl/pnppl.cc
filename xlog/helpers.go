@@ -55,6 +55,7 @@ var helpers = template.FuncMap{
 	"tagId":          tagId,
 	"tagDesc":        tagDesc,
 	"titleDesc":      titleDesc,
+	"tagColor":       tagColor,
 	"strip":          strip,
 	"lilWl":          lilWl,
 	"lilTag":         lilTag,
@@ -373,7 +374,7 @@ func tagDesc(tag string) string {
 	if len(tags.RecordSets) == 0 {
 		tags = LoadRecfile("tags")
 	}
-	desc, err := GetFromRec("Hashtag", "tag", "#" + strings.TrimPrefix(tag, "#"), "desc", tags)
+	desc, err := GetFromRec("Hashtag", "tag", "#" + strings.TrimPrefix(lower(tag), "#"), "desc", tags)
 	if err == nil && len(desc) > 0 {
 		return lilWl(lilTag(desc[0]))
 	}
@@ -386,6 +387,17 @@ func titleDesc(tag string) template.HTMLAttr {
 		result = ` title="` + desc + `"`
 	}
 	return template.HTMLAttr(result)
+}
+
+func tagColor(tag string) string {
+	if len(tags.RecordSets) == 0 {
+		tags = LoadRecfile("tags")
+	}
+	color, err := GetFromRec("Hashtag", "tag", "#" + strings.TrimPrefix(lower(tag), "#"), "color", tags)
+	if err == nil && len(color) > 0 && len(color[0]) > 0 {
+		return " " + color[0]
+	}
+	return ""
 }
 
 // there doesn't seem to be any way to easily convert to plaintext so fuck it regex

@@ -11,7 +11,7 @@ w10hosting_default/
 !site/app/*/!*.htm
 !site/.gb.txt
 xlog/public/style-min.css
-xlog/public/emoji-unifont/*.gif
+site/img/emoji-unifont/*.gif
 site/+/
 site/1-bit.day/
 site/about/

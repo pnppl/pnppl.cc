@@ -5,11 +5,17 @@
 
 You can grab these all at once here: [[../img/1bitday/!1bitday.zip]]
 
-~~I make them on [[1-bit.day|https://1-bit.day/pnppl]].~~ 1-bit.day got abandoned shortly after I took up using it; it's now been totally killed off. I still make B&W 16x16 pixel art and add it here. **Also see the [[Hot Pixels Gallery|http://gb.pnppl.cc/gallery/]] for art in this format submitted by visitors.**
+~~I make them on [[1-bit.day|https://1-bit.day/pnppl]].~~ 1-bit.day got abandoned shortly after I took up using it; it's now been totally killed off. I still make B&W 16x16 pixel art and add it here. (Note that a few are really 2-bit: black + white + transparent.) **Also see the [[Hot Pixels Gallery|http://gb.pnppl.cc/gallery/]] for art in this format submitted by visitors.**
 
 I've started experimenting with color versions. I suppose these would be 3-bit.day since they use up to eight colors.
 
 !1bitday ../img/1bitday/color
+
+---
+
+If you have ImageMagick installed, you can find the non-1-bit ones like this: `identify **.gif | grep -v 2c` (you might need to `shopt -s globstar` first, if you're using bash).
+
+Get rid of all the cheats at once: `rm $(identify **.gif | grep -v 2c | awk {print $1})`
 
 ---
 

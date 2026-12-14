@@ -678,14 +678,16 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 
 		// emoji!
 		_, _ = w.WriteString(gomoji.ReplaceEmojisWithFunc(string(value), func(em gomoji.Emoji) string {
-			unifontPath := "../../xlog/public/emoji-unifont/" + em.Slug + ".gif"
-			unifontUrl := "../public/emoji-unifont/" + em.Slug + ".gif"
+			if (em.Group == "Symbols") {
+				return em.Character
+			}
+			unifontUrl := "../img/emoji-unifont/" + em.Slug + ".gif"
 			customUrl := "../img/1bitday/emoji/" + em.Slug + ".gif"
 			url := unifontUrl
 			if _, err := os.Stat(customUrl); err == nil {
 				// i made a custom version of this emoji, use that
 				url = customUrl
-			} else if _, err := os.Stat(unifontPath); err != nil {
+			} else if _, err := os.Stat(unifontUrl); err != nil {
 				// i didn't make one and the unifont gif doesn't exist, generate it
 				// make sure we init'd the map
 				if isEmpty(&unifont) {
@@ -699,8 +701,8 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 							i := 0
 							for _, b := range(bitmap) {
 								bstr := fmt.Sprintf("%08b", b)
-								for j := range(8) {
-									if string(bstr[j]) == "0" {
+								for _, v := range(bstr) {
+									if string(v) == "0" {
 										bin[i] = byte(0)
 									} else {
 										bin[i] = byte(1)
@@ -722,7 +724,7 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 					copy(img.Pix, glif.([]byte))
 				}
 
-				f, err := os.Create(unifontPath)
+				f, err := os.Create(unifontUrl)
 				if err != nil {
 					fmt.Println(err.Error())
 				}
