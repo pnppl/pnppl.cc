@@ -15,7 +15,7 @@ I've started experimenting with color versions. I suppose these would be 3-bit.d
 
 If you have ImageMagick installed, you can find the non-1-bit ones like this: `identify **.gif | grep -v 2c` (you might need to `shopt -s globstar` first, if you're using bash).
 
-Get rid of all the cheats at once: `rm $(identify **.gif | grep -v 2c | awk {print $1})`
+Get rid of all the cheats at once: `rm $(identify **.gif | grep -v 2c | awk '{print $1}')`
 
 ---
 
