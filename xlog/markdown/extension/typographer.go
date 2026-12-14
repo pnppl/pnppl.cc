@@ -94,6 +94,7 @@ func NewTypographerParser() parser.InlineParser {
 
 func (s *typographerParser) Trigger() []byte {
 //	return []byte{'\'', '"', '-', '.', ',', '<', '>', '*', '['}
+/*
 	entityByte := []byte(" ")
 	for name, _ := range subMap() {
 		entity, ok := util.LookUpHTML5EntityByName(name)
@@ -105,6 +106,9 @@ func (s *typographerParser) Trigger() []byte {
 	}
 //	return []byte{0xE2, 0xC2, ' '}
 	return entityByte
+*/
+	// the fuck was happening up there
+	return []byte(" ")
 }
 
 func spanner(name string, sub string) string {
@@ -116,27 +120,21 @@ func (s *typographerParser) Parse(parent gast.Node, block text.Reader, pc parser
 	if len(line) > 1 {
 		for name, sub := range subMap() {
 			entity, ok := util.LookUpHTML5EntityByName(name)
-				if ok {
-					bytes := entity.Characters
-					if line[0] == bytes[0] && line[1] == bytes[1] {
-						if len(bytes) == 2 {
-//							node := gast.NewString(spanner(name, sub))
-//							node.SetCode(true)
-							node := ast.NewTypography(name, sub, line[:2])
-							block.Advance(2)
-							return node
-						}
-						if len(line) > 2 {
-							if line[2] == bytes[2] {
-//								node := gast.NewString(spanner(name, sub))
-//								node.SetCode(true)
-								node := ast.NewTypography(name, sub, line[:3])
-								block.Advance(3)
-								return node
-							}
-						}
+			if ok {
+				bytes := entity.Characters
+				if line[0] == bytes[0] && line[1] == bytes[1] {
+					if len(bytes) == 2 {
+						node := ast.NewTypography(name, sub, line[:2])
+						block.Advance(2)
+						return node
+					}
+					if len(line) > 2 && line[2] == bytes[2] {
+						node := ast.NewTypography(name, sub, line[:3])
+						block.Advance(3)
+						return node
 					}
 				}
+			}
 		}
 	}
 	return nil

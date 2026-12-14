@@ -7,11 +7,25 @@ import (
 	"strconv"
 	"unicode"
 	"unicode/utf8"
+	"os"
+	_ "embed"
+	"strings"
+	"encoding/hex"
+	"image"
+	"image/color"
+	"image/gif"
+	"sync"
 
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	"github.com/emad-elsaid/xlog/markdown/renderer"
 	"github.com/emad-elsaid/xlog/markdown/util"
+	"github.com/forPelevin/gomoji"
 )
+
+//go:embed unifont
+var unifontRaw string
+//var unifont map[string][]byte
+var unifont sync.Map
 
 // A Config struct has configurations for the HTML based renderers.
 type Config struct {
@@ -661,7 +675,69 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 		r.Writer.RawWrite(w, segment.Value(source))
 	} else {
 		value := segment.Value(source)
-		r.Writer.Write(w, value)
+
+		// emoji!
+		_, _ = w.WriteString(gomoji.ReplaceEmojisWithFunc(string(value), func(em gomoji.Emoji) string {
+			unifontPath := "../../xlog/public/emoji-unifont/" + em.Slug + ".gif"
+			unifontUrl := "../public/emoji-unifont/" + em.Slug + ".gif"
+			customUrl := "../img/1bitday/emoji/" + em.Slug + ".gif"
+			url := unifontUrl
+			if _, err := os.Stat(customUrl); err == nil {
+				// i made a custom version of this emoji, use that
+				url = customUrl
+			} else if _, err := os.Stat(unifontPath); err != nil {
+				// i didn't make one and the unifont gif doesn't exist, generate it
+				// make sure we init'd the map
+				if isEmpty(&unifont) {
+					lines := strings.Split(unifontRaw, "\n")
+					for _, txt := range(lines) {
+						parts := strings.Split(txt, ":")
+						codepoint := parts[0]
+						bitmap, err := hex.DecodeString(parts[1])
+						if err == nil {
+							bin := make([]byte, 256)
+							i := 0
+							for _, b := range(bitmap) {
+								bstr := fmt.Sprintf("%08b", b)
+								for j := range(8) {
+									if string(bstr[j]) == "0" {
+										bin[i] = byte(0)
+									} else {
+										bin[i] = byte(1)
+									}
+									i++
+								}
+							}
+							unifont.Store(codepoint, bin)
+						}
+					}
+				}
+				// make the gif
+				img := image.NewPaletted(image.Rect(0, 0, 16, 16), color.Palette{color.Transparent, color.Black})
+				codePointFixed := em.CodePoint
+				if len(em.CodePoint) == 5 {
+					codePointFixed = "0" + em.CodePoint
+				}
+				if glif, ok := unifont.Load(codePointFixed); ok {
+					copy(img.Pix, glif.([]byte))
+				}
+
+				f, err := os.Create(unifontPath)
+				if err != nil {
+					fmt.Println(err.Error())
+				}
+				defer f.Close()
+
+				err = gif.Encode(f, img, nil)
+				if err != nil {
+					fmt.Println(err.Error())
+				}
+
+			}
+			return fmt.Sprintf(`<img src="%s" alt="%s" width="16" height="16" class="emoji">`, url, em.Character)
+		}))
+
+//		r.Writer.Write(w, value)
 		if n.HardLineBreak() || (n.SoftLineBreak() && r.HardWraps) {
 			if r.XHTML {
 				_, _ = w.WriteString("<br />\n")
@@ -971,4 +1047,13 @@ func IsDangerousURL(url []byte) bool {
 	}
 	return hasPrefix(url, bJs) || hasPrefix(url, bVb) ||
 		hasPrefix(url, bFile) || hasPrefix(url, bData)
+}
+
+func isEmpty(m *sync.Map) bool {
+    empty := true
+    m.Range(func(key, value any) bool {
+        empty = false
+        return false // stop iterating after the first entry
+    })
+    return empty
 }

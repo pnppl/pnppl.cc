@@ -49,8 +49,11 @@ require (
 	git.sr.ht/~kota/fuckery v0.2.0 // indirect
 	git.sr.ht/~timetoplatypus/recfile v0.0.0-20260526000827-7529083f0aa0 // indirect
 	github.com/dlclark/regexp2 v1.11.0 // indirect
+	github.com/forPelevin/gomoji v1.4.1 // indirect
 	github.com/gorilla/securecookie v1.1.2 // indirect
+	github.com/rivo/uniseg v0.4.7 // indirect
 )
 
 replace github.com/pnppl/wikilink => ./markdown/wikilink
+
 replace git.sr.ht/~timetoplatypus/recfile => ../recfile/

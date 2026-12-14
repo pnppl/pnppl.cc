@@ -1,7 +1,7 @@
 # 1-bit.day
 #pixel-art #code #fav
 
-!1bitday ../img/1bitday ../img/1bitday/insecure.club/cat ../img/1bitday/insecure.club/prot
+!1bitday ../img/1bitday ../img/1bitday/insecure.club/cat ../img/1bitday/insecure.club/prot ../img/1bitday/emoji
 
 You can grab these all at once here: [[../img/1bitday/!1bitday.zip]]
 
@@ -63,7 +63,8 @@ img.onebitday {
 	margin-top: 1em
 }
 img.onebitday[src*="insecure.club"],
-img.onebitday[src*="/color"] {
+img.onebitday[src*="/color"],
+img.onebitday[src*="/emoji"] {
 	border-color: transparent;
 }
 img.onebitday[src*="butterfly"] {
