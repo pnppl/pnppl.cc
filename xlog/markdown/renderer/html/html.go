@@ -694,6 +694,9 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 					lines := strings.Split(unifontRaw, "\n")
 					for _, txt := range(lines) {
 						parts := strings.Split(txt, ":")
+						if len(parts) < 2 {
+							continue
+						}
 						codepoint := parts[0]
 						bitmap, err := hex.DecodeString(parts[1])
 						if err == nil {
