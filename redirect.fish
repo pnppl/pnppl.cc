@@ -33,7 +33,7 @@ end
 
 # let's also make redirects out of the non-date parts of filenames that start with dates i guess
 for page in site/txt/2*.md
-	set target (path basename -E "$page" | string lower)
-	set friendly (string split -m 1 -f 2 -n '_' "$target")
+	set target (path basename -E "$page")
+	set friendly (string split -m 1 -f 2 -n '_' "$target" | string lower)
 	write "$friendly" "$target"
 end
