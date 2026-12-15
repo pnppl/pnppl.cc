@@ -15,6 +15,7 @@ import (
 	"image/color"
 	"image/gif"
 	"sync"
+	"errors"
 
 	"github.com/emad-elsaid/xlog/markdown/ast"
 	"github.com/emad-elsaid/xlog/markdown/renderer"
@@ -687,7 +688,7 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 			if _, err := os.Stat(customUrl); err == nil {
 				// i made a custom version of this emoji, use that
 				url = customUrl
-			} else if _, err := os.Stat(unifontUrl); err != nil {
+			} else if _, err := os.Stat(unifontUrl); errors.Is(err, os.ErrNotExist) {
 				// i didn't make one and the unifont gif doesn't exist, generate it
 				// make sure we init'd the map
 				if isEmpty(&unifont) {
@@ -719,25 +720,24 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 				}
 				// make the gif
 				img := image.NewPaletted(image.Rect(0, 0, 16, 16), color.Palette{color.Transparent, color.Black})
+
 				codePointFixed := em.CodePoint
 				if len(em.CodePoint) == 5 {
 					codePointFixed = "0" + em.CodePoint
 				}
 				if glif, ok := unifont.Load(codePointFixed); ok {
 					copy(img.Pix, glif.([]byte))
+					// f, err := os.Create(unifontUrl)
+					// this supposedly avoids race conditions, and errors more reliably
+					f, err := os.OpenFile(unifontUrl, os.O_RDWR|os.O_CREATE|os.O_EXCL, 0666)
+					if err == nil {
+						err = gif.Encode(f, img, nil)
+						if err != nil {
+							fmt.Println("glif encode:", err.Error())
+						}
+					}
+					f.Close()
 				}
-
-				f, err := os.Create(unifontUrl)
-				if err != nil {
-					fmt.Println(err.Error())
-				}
-				defer f.Close()
-
-				err = gif.Encode(f, img, nil)
-				if err != nil {
-					fmt.Println(err.Error())
-				}
-
 			}
 			return fmt.Sprintf(`<img src="%s" alt="%s" width="16" height="16" class="emoji">`, url, em.Character)
 		}))

@@ -101,8 +101,10 @@ todo:
 	- ✓ it's unifontifying latin1 symbols like ™ which we wanna leave alone, i think we can just check em.Group
 	- the paths are a fucking disaster, the working directory is apparently site/txt (at least while it's rendering that), and even though I build into xlog/public/ it isn't getting copied over into site/public/. it's something to do with how stuff is embedded; i'm generating them there but they aren't being embedded because they aren't there until I generate them. and i can't build directly into site/public because that directory doesn't exist at build time. (well, i could change that, but it's hacky, and the root problem of "how do i get this fucking thing to show up both when testing stuff out live with the server and also when i do a build" wouldn't be solved)
 		- ✓ so anyway i guess public/ has to be reserved for prebuilt stuff, i can just stick it somewhere in site/img i guess? they just won't show in server mode, whatever
-	- getting an error about stepping off a slice boundary if i run it in server mode, no idea why, hopefully it won't intermittently affect full build, just need to refresh in server mode
+	- ✓ getting an error about stepping off a slice boundary if i run it in server mode, no idea why, hopefully it won't intermittently affect full build, just need to refresh in server mode
 		- i still don't think i understand why these are even different. doesn't full build just run the server and request every page?
+		- think i dealt with this, needed to check a length
+	- weird heisenbug, sometimes they just don't build. seems like some kind of race condition? *seems* fixed now but it did before so uh idk
 
 low priority/done:
 - can't put a tab in the middle of the line or it hangs
