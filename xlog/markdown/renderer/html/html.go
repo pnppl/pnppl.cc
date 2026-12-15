@@ -679,9 +679,15 @@ func (r *Renderer) renderText(w util.BufWriter, source []byte, node ast.Node, en
 
 		// emoji!
 		_, _ = w.WriteString(gomoji.ReplaceEmojisWithFunc(string(value), func(em gomoji.Emoji) string {
-			if (em.Group == "Symbols") {
+			// leave latin1 alone
+			cp, err := strconv.ParseUint(em.CodePoint, 16, 64);
+			if err != nil {
+				fmt.Println("codepoint parse fail:", err.Error())
+			}
+			if cp < 256 {
 				return em.Character
 			}
+
 			unifontUrl := "../img/emoji-unifont/" + em.Slug + ".gif"
 			customUrl := "../img/1bitday/emoji/" + em.Slug + ".gif"
 			url := unifontUrl
