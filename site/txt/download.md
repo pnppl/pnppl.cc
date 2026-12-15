@@ -44,7 +44,7 @@ This project is managed somewhat separately from the rest of pnppl.cc and is not
 	- [[Github|https://github.com/pnppl/prairieland]]: `git clone https://github.com/pnppl/prairieland.git`
 
 ## Hot Pixels Guestbook
-Pics: `wget -mnp http://gb.pnppl.cc/gif/`
+Pics: `wget -mnp -A .gif http://gb.pnppl.cc/gif/`
 
 Source:
 - [[git.gay|https://git.gay/pnppl/gb]]: `git clone https://git.gay/pnppl/gb.git`

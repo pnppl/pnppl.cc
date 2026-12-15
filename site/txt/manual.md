@@ -8,7 +8,7 @@ The friendly names of glossary entries are prefixed with `def-`.
 
 You can usually access a post at `pnppl.cc/friendly-name` in addition to the canonical name.
 
-Pages that *don't* follow the naming convention (eg, this one) are website-specific; they are not expected to be relevant to the commonplace's other formats like the [[epub|!pnppl.epub]].
+Pages that *don't* follow the naming convention (eg, this one) are website-specific; they are not expected to be relevant to the commonplace's other formats like the [[epub|../txt/!pnppl.epub]].
 
 
 ## Hotkeys
