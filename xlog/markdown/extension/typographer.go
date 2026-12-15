@@ -94,7 +94,7 @@ func NewTypographerParser() parser.InlineParser {
 
 func (s *typographerParser) Trigger() []byte {
 //	return []byte{'\'', '"', '-', '.', ',', '<', '>', '*', '['}
-/*
+
 	entityByte := []byte(" ")
 	for name, _ := range subMap() {
 		entity, ok := util.LookUpHTML5EntityByName(name)
@@ -104,11 +104,9 @@ func (s *typographerParser) Trigger() []byte {
 //			fmt.Printf("%d   ", entity.Characters)
 		}
 	}
+
 //	return []byte{0xE2, 0xC2, ' '}
 	return entityByte
-*/
-	// the fuck was happening up there
-	return []byte(" ")
 }
 
 func spanner(name string, sub string) string {

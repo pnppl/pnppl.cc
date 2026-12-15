@@ -18,7 +18,9 @@ site/about/
 site/ai/
 site/compat/
 site/deathnote/
+site/download/
 site/fs-ir/
+site/manual/
 site/mirrors/
 site/pnppl/
 site/prairieland/index.html

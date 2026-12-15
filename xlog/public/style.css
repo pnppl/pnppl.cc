@@ -273,9 +273,11 @@ code {
 	font-weight: normal;
 	padding: 0.2em 0.5em;
 }
+/*
 p > code {
 	border: 1px solid gray;
 }
+*/
 pre {
 	color: #2c303a;
 	font-size: 0.875em;
@@ -862,6 +864,9 @@ a.autolink.glossary {
 	letter-spacing: 0.5px;
 	margin-left: 0.4em;
 }
+a:has(img):after {
+	content: "" !important;
+}
 
 /* Fragment target highlighting */
 code,
@@ -1049,6 +1054,7 @@ a.navbar-item:visited {
 .emoji {
 	image-rendering: crisp-edges;
 	image-rendering: pixelated;
+	vertical-align: center;
 }
 
 /* === Typographic Entities === */
