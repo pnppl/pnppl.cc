@@ -2,7 +2,7 @@
 #meta
 
 > She started keeping a journal — had been, in fact, secretly doing so for some time: the furtive act of a deranged person.
-— [[PKD|http://annas-archive.gl/search?q=valis]]
+— [[PKD|https://libgen.li/index.php?req=valis]]
 
 ## Welcome!
 Welcome to my [[commonplace.|http://en.wikipedia.org/wiki/Commonplace_book]] It's also, perhaps, my digital garden? I won't be offended if you just call it my blog.
