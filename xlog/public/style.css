@@ -1051,6 +1051,11 @@ a.navbar-item:visited {
 	text-align: center;
 }
 */
+img[src*="/orbit/"] {
+	display: block;
+	margin: auto;
+	image-rendering: smooth;
+}
 .emoji {
 	image-rendering: crisp-edges;
 	image-rendering: pixelated;

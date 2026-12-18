@@ -76,6 +76,10 @@ color: purple
 tag: #music
 desc: About music other people recorded.
 
+tag: #orbit
+desc: A comic strip about a cat who's hopelessly in love with their owner.
+implies: #comic
+
 tag: #palm
 desc: Palm OS.
 #implies: #tech

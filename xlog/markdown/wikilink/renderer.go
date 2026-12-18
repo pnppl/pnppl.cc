@@ -94,7 +94,9 @@ func (r *Renderer) enter(w util.BufWriter, n *Node, src []byte) (ast.WalkStatus,
 
 	img := resolveAsImage(n)
 	if img {
-		_, _ = w.WriteString(`<img src="`)
+		_, _ = w.WriteString(`<a href="`)
+		_, _ = w.Write(util.URLEscape(dest, true /* resolve references */))
+		_, _ = w.WriteString(`"><img src="`)
 		_, _ = w.Write(util.URLEscape(dest, true /* resolve references */))
 		// The label portion of the link becomes the alt text
 		// only if it isn't the same as the target.
@@ -109,7 +111,7 @@ func (r *Renderer) enter(w util.BufWriter, n *Node, src []byte) (ast.WalkStatus,
 				_, _ = w.Write(util.EscapeHTML(label))
 			}
 		}
-		_, _ = w.WriteString(`">`)
+		_, _ = w.WriteString(`"></a>`)
 		return ast.WalkSkipChildren, nil
 	}
 
