@@ -20,9 +20,9 @@ Intellectual property is a fake idea.
 Copyleft gives us a tool to turn copyright against itself. It means that you can do whatever you want with the content of this site, as long as you extend the same right to others.
 
 Unless otherwise specified, this site is licensed as follows:
-- Content is [[CC BY-SA 4.0|https://creativecommons.org/licenses/by-sa/4.0/]] ([[license text|../public/CC_BY-SA_4.0.txt]]) with the attribution requirement waived. (I wish there was CC SA. I humbly request that you likewise waive attribution on derivative works.)
+- Creative content is [[CC BY-SA 4.0|https://creativecommons.org/licenses/by-sa/4.0/]] ([[license text|../public/CC_BY-SA_4.0.txt]]) with the attribution requirement waived. (I wish there was CC SA. I humbly request that you likewise waive attribution on derivative works.)
 - Code is [[AGPLv3|https://www.gnu.org/licenses/agpl-3.0.en.html]] ([[license text|../app/AGPL-3.0.txt]]).
-- The code used to build the site is covered by other licenses; see [[the|https://git.gay/pnppl/pnppl.cc/]] [[source|https://codeberg.org/pnppl/pnppl.cc]] [[code|https://github.com/pnppl/pnppl.cc]].
+- The code used to *build* the site is covered by other licenses; see [[the|https://git.gay/pnppl/pnppl.cc/]] [[source|https://codeberg.org/pnppl/pnppl.cc]] [[code|https://github.com/pnppl/pnppl.cc]].
 
 If the license causes issues for you, let me know and I'll probably be happy to do a public domain declaration.
 
