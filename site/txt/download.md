@@ -16,21 +16,9 @@ The [[epub|/txt/!pnppl.epub]] contains most entries as well as their images. Ple
 You can get the full source (code and data) with git:
 - [[git.gay|https://git.gay/pnppl/pnppl.cc]]: `git clone https://git.gay/pnppl/pnppl.cc.git`
 - [[Codeberg|https://codeberg.org/pnppl/pnppl.cc]]: `git clone https://codeberg.org/pnppl/pnppl.cc.git`
-- [[Github|https://github.com/pnppl/pnppl.cc]] `git clone https://github.com/pnppl/pnppl.cc.git`
+- [[Github|https://github.com/pnppl/pnppl.cc]]: `git clone https://github.com/pnppl/pnppl.cc.git`
 
-It isn't written with other people in mind, but if you want to try to build the whole site from source yourself, navigate to the top level and run `fish build.fish`. (Or comment out the `git` and `lftp` parts in `deploy.fish` and run that for full fidelity.) An incomplete list of dependencies:
-- Go
-- fish shell
-- recutils
-- fdfind, sd
-- GNU find, sed
-- pagefind
-- pandoc (for epub)
-- tree (for sitemap)
-- caesiumclt
-- efficient compression tool
-- minify (golang-github-tdewolff-minify)
-- zip (Info-ZIP)
+It isn't written with other people in mind, but if you want to try to build the whole site from source yourself, navigate to the top level and run `fish build.fish`. (Or comment out the `git` and `lftp` parts in `deploy.fish` and run that for full fidelity.)
 
 ## Prairieland Zine Library
 This project is managed somewhat separately from the rest of pnppl.cc and is not included in the above (every download would be huge!).
