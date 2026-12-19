@@ -74,15 +74,26 @@ table.calendar td a:focus-visible {
 	top: -2px;
 	border-radius: 0;
 }
-.calendar a:has(.tag):focus {
+/* this is stupid and should be redone, fixes blank space below daynum on :focus */
+.calendar a:has(.tag) {
+	top: -2px;
+	position: relative;
+}
+.calendar a:has(.tag) .tag {
+	top: 0;
+}
+calendar a:has(.tag):focus {
 	outline: 0;
 	border-width: 2px 3px 4px 0;
 	border-style: solid;
 	border-color: lightseagreen;
 }
+.calendar .tag:hover:after {
+	display: none;
+}
 
 /* --- media queries --- */
-@media (max-width: 767px) {
+@media (max-width: 600px) {
 	table.calendar {
 		margin: auto;
 	}
@@ -113,6 +124,13 @@ table.calendar td a:focus-visible {
 	}
 	.calendar td:has(.menu-list>a:nth-child(3)) {
 		background-color: orchid;
+	}
+}
+/* the calendar doesn't squish small enough, don't feel like fixing it properly rn */
+@media (max-width: 300px) {
+	html,
+	body {
+		overflow-x: auto;
 	}
 }
 @media (prefers-color-scheme: dark) {

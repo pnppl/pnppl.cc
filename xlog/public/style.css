@@ -556,9 +556,6 @@ body a.tag:visited {
 /*	background: #e8d; */
 	background: #ead;
 }
-.calendar .tag:hover:after {
-	display: none;
-}
 
 /* === Menu === */
 .menu {
@@ -1325,7 +1322,7 @@ div.navbar {
 }
 
 /* intermediate */
-@media screen and (max-width: 800px) {
+@media (max-width: 800px) {
 	.navbar-menu {
 		flex-wrap: wrap;
 	}
@@ -1340,7 +1337,7 @@ div.navbar {
 }
 
 /* mobile */
-@media screen and (max-width: 600px) and (pointer: coarse) {
+@media only screen and (pointer: coarse) {
 	@font-face {
 		font-family: "Victor Mono Medium";
 		font-style: normal;
@@ -1416,7 +1413,7 @@ div.navbar {
 }
 
 /* small (phone) */
-@media screen and (max-width: 360px) {
+@media (max-width: 360px) {
 	#main,
 	div.navbar {
 		padding: 0 0.25em;
@@ -1448,7 +1445,7 @@ div.navbar {
 }
 
 /* teeny (watch, pda) */
-@media screen and (max-width: 200px) {
+@media (max-width: 200px) {
 	div.navbar,
 	div.navbar .navbar-item {
 		padding: 0;
@@ -1809,7 +1806,7 @@ div.navbar {
 		display: none !important;
 	}
 	a:not(.head-sect, .footnote-ref, .tag):after {
-		content: "\00a0[URL: " attr(href) "]" !important;
+		content: "\00a0[" attr(href) "]" !important;
 		font-size: 75% !important;
 		font-weight: normal !important;
 		font-style: normal !important;
