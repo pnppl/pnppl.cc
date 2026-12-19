@@ -556,6 +556,9 @@ body a.tag:visited {
 /*	background: #e8d; */
 	background: #ead;
 }
+.calendar .tag:hover:after {
+	display: none;
+}
 
 /* === Menu === */
 .menu {
