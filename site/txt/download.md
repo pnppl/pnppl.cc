@@ -1,16 +1,16 @@
 # Downloads
 #meta
 
-## Prebaked
-You can download the commonplace to read offline (or do whatever else you want with it).
+You can download the commonplace to read offline (or [[do whatever else you want with it|../about#copyleft]]).
 
-The [[zipped HTML|/txt/!pnppl-html.zip]] will work locally approximately the same as the website, but it's geared toward reading the text; big assets like images are excluded. If you want those too, you can download and extract them into the same folder:
+## Prebaked
+The [[zipped HTML|../txt/!pnppl-html.zip]] will work locally approximately the same as the website, but it's geared toward reading the text; big assets like images are excluded. If you want those too, you can download and extract them into the same folder:
 - [[just the images|https://git.gay/pnppl/pnppl.cc/archive/main:site/img.zip]]
 - [[everything|https://git.gay/pnppl/pnppl.cc/archive/main:site.zip]]
 
-The [[text files|/txt/!pnppl-txt.zip]] are readable in any editor as plain text (UTF-8), and should also be rendered reasonably well by most viewers with support for Markdown. For links to show properly, your viewer needs to support wikilinks in the form of `[[link text|http://url.com]]`. Like the HTML zip, assets are not included.
+The [[text files|../txt/!pnppl-txt.zip]] are readable in any editor as plain text (UTF-8), and should also be rendered reasonably well by most viewers with support for Markdown. For links to show properly, your viewer needs to support wikilinks in the form of `[[link text|http://url.com]]`. Like the HTML zip, assets are not included, but can optionally be added.
 
-The [[epub|/txt/!pnppl.epub]] contains most entries as well as their images. Please let me know what you think if you read it!
+The [[full epub|../txt/!pnppl.epub]] contains most entries and includes images; the [[minimal epub|../txt/!pnppl-min.epub]] excludes images and entries that have them. Please let me know what you think if you read it!
 
 ## Meal Kit
 You can get the full source (code and data) with git:
