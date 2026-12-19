@@ -17,6 +17,7 @@ https://freethoughtblogs.com/nataliereed/2012/04/17/the-null-hypothecis/
 https://genderanalysis.net/2017/06/depersonalization-in-gender-dysphoria-widespread-and-widely-unrecognized/
 https://gillianbrockell.com/tracking-all-of-trumps-third-country-removals-that-we-know-of/
 https://haters.nublogs.org/zines/
+https://hetconned.com/2026/08/20/the-internet-you-miss-never-existed/
 https://j3s.sh/thought/blogs-rot-wikis-wait.html
 https://kevinboone.me/web-adjacent.html
 https://maia.crimew.gay/posts/the-emails/
