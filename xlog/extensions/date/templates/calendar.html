@@ -79,10 +79,11 @@ table.calendar td a:focus-visible {
 	top: -2px;
 	position: relative;
 }
+/* gate this behind :has() for browsers that miss previous :has() */
 .calendar a:has(.tag) .tag {
 	top: 0;
 }
-calendar a:has(.tag):focus {
+.calendar a:has(.tag):focus {
 	outline: 0;
 	border-width: 2px 3px 4px 0;
 	border-style: solid;
