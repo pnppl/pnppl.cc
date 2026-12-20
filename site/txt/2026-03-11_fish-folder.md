@@ -1,4 +1,4 @@
-# Fish: get containing folder
+# fish: get containing folder
 #code #fish #snippet
 
 I think `path` is one of the best things about Fish. Here's a simple function to get the canonical name of the folder something is in.

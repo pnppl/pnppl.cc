@@ -1,4 +1,4 @@
-# Fish: greeting & prompt
+# fish: greeting & prompt
 #code #fish
 
 ```fish
