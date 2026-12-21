@@ -35,3 +35,23 @@ end
 Extract games to folders ending in .pdx, then `playdate up *.pdx`.
 
 I was gonna script the extracting too, but the way release zips are named and structured is not always consistent so whatever. `for file in *.zip; unar -forks skip $file; end`
+
+I also did a hardware kludge. It turns out the Playdate comes with a cover — it just needs some assembly.
+
+![[Cardboard box that says "have fun" and has a rubber band wrapped around it like a journal|../img/playdate/playdate-closed.jpg]] ![[Cardboard cover with the rubber band loosened, it has a knot in the end to tuck under|../img/playdate/playdate-untied.jpg]]
+
+![[Cardboard cover is flipped open like a book, Playdate rests inside|../img/playdate/playdate-open.jpg]]
+
+<style><!--
+img[src*="closed"] {
+	float: left;
+	max-width: 50%;
+}
+img[src*="untied"] {
+	float: right;
+	max-width: 50%;
+}
+img[src*="open"] {
+	clear:both;
+}
+--></style>
