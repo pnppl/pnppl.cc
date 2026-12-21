@@ -7,7 +7,6 @@
 function playdate
 	switch "$argv[1]"
 		case "init"
-			stty -F /dev/ttyACM0 115200 raw -echo &&
 			echo "datadisk" > /dev/ttyACM0 ||
 			echo "make sure the Playdate is unlocked"
 		case "mount"
@@ -18,7 +17,7 @@ function playdate
 			sudo eject /dev/disk/by-label/PLAYDATE
 		case "cp"
 			for file in $argv[2..]
-				rsync -r --fsync (path basename "$file") /media/$USER/PLAYDATE/Games/
+				rsync -r --fsync (path normalize "$file") /media/$USER/PLAYDATE/Games/
 			end
 		case "up"
 			playdate init &&
